@@ -2,9 +2,27 @@
 
 A support agent that does not take the customer's word for it.
 
-A customer writes: "I paid for my Premium subscription yesterday, but my account is still restricted."
-The database shows that the payment was declined. A chatbot that trusts the message would unlock the
-account. This agent finds the contradiction, leaves the account restricted and explains why.
+## The business problem
+
+Support teams get requests such as "I paid, but my account is blocked",
+"I was charged twice" or "my parcel never arrived". Answering is easy. The work is in checking the
+claim against payments, subscriptions and orders before anyone acts.
+
+Automating this with a chatbot is risky, if it simply believes the customer:
+
+- **Money is lost** when it refunds a charge that was correct or unlocks an account that was not paid for.
+- **Customers are lost** when a justified complaint gets a generic answer.
+- **Data leaks** when someone talks it into revealing another customer's records.
+
+## The solution
+
+This agent checks every claim against the company's records before it decides. It answers routine
+requests itself, prepares refunds and reactivations for a person to approve, and passes on what it
+cannot settle. Each decision comes with the facts behind it.
+
+For example, a customer writes: "I paid for my Premium subscription yesterday, but my account is still
+restricted." The database shows that the payment was declined. The agent finds the contradiction,
+leaves the account restricted and explains why.
 
 > ML understands the request. The agent verifies the facts. Business services provide authoritative
 > data. Safety rules constrain actions.
@@ -134,6 +152,7 @@ Sources, licences and leakage checks: [data/README.md](data/README.md).
 | `ml/` | Training, evaluation and the Python service |
 | `frontend/` | Next.js web app and browser tests |
 | `data/` | Dataset sources and hand-written messages |
+| `AGENTS.md` | Principles, patterns and rules for contributors |
 | `docs/` | [Agent](docs/agent.md), [evaluation](docs/evaluation.md), [deployment](docs/deployment.md) |
 | `reports/` | Evaluation reports, including the first and worst |
 
