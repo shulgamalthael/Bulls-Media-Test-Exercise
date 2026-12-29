@@ -1,0 +1,34 @@
+# Render Blueprint for the two backend services. Setup: docs/deployment.md
+# Automatic deploys are off because the database must be migrated first (.github/workflows/deploy.yml).
+services:
+  - type: web
+    name: abol-ml
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: ml
+    healthCheckPath: /health
+    autoDeployTrigger: "off"
+
+  - type: web
+    name: abol-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    healthCheckPath: /api/v1/health/live
+    autoDeployTrigger: "off"
+    envVars:
+      # Render asks for these two when the Blueprint is created.
+      - key: DATABASE_URL
+        sync: false
+      - key: ML_SERVICE_URL
+        sync: false
+      # The free plan has a tenth of a CPU, so predictions are slower than on a laptop.
+      - key: ML_TIMEOUT_MS
+        value: 5000
+      # Check this value after the first deployment; see docs/deployment.md.
+      - key: TRUSTED_PROXIES
+        value: 2
+      - key: AI_PROVIDER
+        value: mock

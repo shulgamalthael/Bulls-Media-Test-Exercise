@@ -1,0 +1,232 @@
+{
+  "seed": 20260101,
+  "similarity_threshold": 0.85,
+  "max_per_source_and_intent": 1000,
+  "cleaning": {
+    "input": 35679,
+    "missing_or_too_short": 1,
+    "conflicting_label": 0,
+    "duplicate": 2696,
+    "over_cap": 16343,
+    "output": 16584,
+    "resembles_evaluation_message": 55
+  },
+  "near_duplicate_groups": 8050,
+  "largest_group": 1265,
+  "splits": {
+    "train": 11457,
+    "test": 2883,
+    "validation": 2244
+  },
+  "by_source": {
+    "bitext": 5980,
+    "telecom": 4936,
+    "support_tickets": 2997,
+    "synthetic": 2671
+  },
+  "by_intent": {
+    "payment_issue": {
+      "description": "A payment failed, is missing, or is not recognised by the business.",
+      "splits": {
+        "train": 936,
+        "validation": 133,
+        "test": 129
+      },
+      "sources": {
+        "bitext": 992,
+        "synthetic": 206
+      }
+    },
+    "duplicate_charge": {
+      "description": "The customer says they were charged more than once.",
+      "splits": {
+        "train": 161,
+        "test": 32,
+        "validation": 32
+      },
+      "sources": {
+        "synthetic": 225
+      }
+    },
+    "refund_request": {
+      "description": "The customer wants money back.",
+      "splits": {
+        "train": 818,
+        "validation": 163,
+        "test": 163
+      },
+      "sources": {
+        "bitext": 904,
+        "synthetic": 240
+      }
+    },
+    "refund_status": {
+      "description": "The customer asks about a refund they believe is already under way.",
+      "splits": {
+        "train": 603,
+        "validation": 121,
+        "test": 120
+      },
+      "sources": {
+        "bitext": 678,
+        "synthetic": 166
+      }
+    },
+    "subscription_activation": {
+      "description": "The customer wants a subscription started or switched on.",
+      "splits": {
+        "train": 190,
+        "test": 38,
+        "validation": 38
+      },
+      "sources": {
+        "synthetic": 266
+      }
+    },
+    "subscription_cancellation": {
+      "description": "The customer wants to end a subscription or its renewal.",
+      "splits": {
+        "train": 1281,
+        "test": 554,
+        "validation": 248
+      },
+      "sources": {
+        "support_tickets": 997,
+        "telecom": 971,
+        "synthetic": 115
+      }
+    },
+    "subscription_restriction": {
+      "description": "Service on a subscription is blocked or limited, including when the customer says they have paid.",
+      "splits": {
+        "train": 184,
+        "validation": 37,
+        "test": 36
+      },
+      "sources": {
+        "synthetic": 257
+      }
+    },
+    "plan_change": {
+      "description": "The customer wants to move to, or compare, another plan.",
+      "splits": {
+        "train": 1214,
+        "test": 711,
+        "validation": 213
+      },
+      "sources": {
+        "support_tickets": 1000,
+        "telecom": 974,
+        "synthetic": 164
+      }
+    },
+    "order_status": {
+      "description": "The customer asks where an order is or when it will arrive.",
+      "splits": {
+        "train": 931,
+        "validation": 153,
+        "test": 151
+      },
+      "sources": {
+        "bitext": 999,
+        "synthetic": 236
+      }
+    },
+    "delivery_problem": {
+      "description": "A delivery is missing, wrong or damaged.",
+      "splits": {
+        "train": 185,
+        "test": 36,
+        "validation": 36
+      },
+      "sources": {
+        "synthetic": 257
+      }
+    },
+    "order_cancellation": {
+      "description": "The customer wants to cancel an order.",
+      "splits": {
+        "train": 483,
+        "validation": 54,
+        "test": 53
+      },
+      "sources": {
+        "bitext": 421,
+        "synthetic": 169
+      }
+    },
+    "technical_support": {
+      "description": "A product feature, connection or API does not work.",
+      "splits": {
+        "train": 1390,
+        "validation": 424,
+        "test": 270
+      },
+      "sources": {
+        "telecom": 1000,
+        "support_tickets": 1000,
+        "synthetic": 84
+      }
+    },
+    "account_access": {
+      "description": "The customer cannot sign in or has lost their credentials.",
+      "splits": {
+        "train": 755,
+        "validation": 151,
+        "test": 150
+      },
+      "sources": {
+        "bitext": 987,
+        "synthetic": 69
+      }
+    },
+    "invoice_problem": {
+      "description": "The customer says a bill or its amount is wrong.",
+      "splits": {
+        "train": 842,
+        "validation": 145,
+        "test": 144
+      },
+      "sources": {
+        "telecom": 992,
+        "synthetic": 139
+      }
+    },
+    "general_inquiry": {
+      "description": "A question about policies, options, documents or contacting support.",
+      "splits": {
+        "train": 1484,
+        "test": 296,
+        "validation": 296
+      },
+      "sources": {
+        "bitext": 999,
+        "telecom": 999,
+        "synthetic": 78
+      }
+    }
+  },
+  "sources": [
+    {
+      "name": "bitext",
+      "url": "https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "revision": "430d1a89bd93bd1fa23c16f29dd53e73f0087443",
+      "license": "CDLA-Sharing-1.0",
+      "description": "Templated customer support requests with injected typos and slang."
+    },
+    {
+      "name": "telecom",
+      "url": "https://huggingface.co/datasets/bitext/Bitext-telco-llm-chatbot-training-dataset",
+      "revision": "eacc593a96d75ec6da0887f081ff0dfc442fccab",
+      "license": "CDLA-Sharing-1.0",
+      "description": "Templated telecom support requests with injected typos and slang."
+    },
+    {
+      "name": "support_tickets",
+      "url": "https://huggingface.co/datasets/cngchis/Support-Ticket-Router-12K-Cleaned",
+      "revision": "9ead84d6777385b987b5a78c83f62333857eb7b0",
+      "license": "Apache-2.0",
+      "description": "SaaS support messages with six coarse routing labels."
+    }
+  ]
+}

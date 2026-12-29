@@ -1,0 +1,10 @@
+{
+  "source": "https://huggingface.co/datasets/cngchis/Support-Ticket-Router-12K-Cleaned",
+  "file": "processed/clean_dataset.jsonl",
+  "version": "9ead84d6777385b987b5a78c83f62333857eb7b0",
+  "sha256": "baa42588b23ad06ee2759756d624c1bb46d32b5c724256ab0feb99b191286984",
+  "license": "Apache-2.0",
+  "downloaded_on": "2026-12-29",
+  "description": "SaaS support messages with six coarse routing labels.",
+  "preprocessing": "See data/README.md; this directory holds the unmodified original"
+}

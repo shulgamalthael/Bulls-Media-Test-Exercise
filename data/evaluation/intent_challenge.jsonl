@@ -1,0 +1,105 @@
+{"id":"challenge_201","text":"The payment page spins forever and then says declined","intent":"payment_issue"}
+{"id":"challenge_202","text":"my bank approved it but you show the amount as outstanding","intent":"payment_issue"}
+{"id":"challenge_203","text":"Did my transfer from Friday ever reach you?","intent":"payment_issue"}
+{"id":"challenge_204","text":"why do you keep refusing my debit card","intent":"payment_issue"}
+{"id":"challenge_205","text":"Status of txn_7730 please, it was supposed to clear by now","intent":"payment_issue"}
+{"id":"challenge_206","text":"I pressed pay and got an error, was anything taken?","intent":"payment_issue"}
+{"id":"challenge_207","text":"one purchase, yet the shop shows up on my statement two times","intent":"duplicate_charge"}
+{"id":"challenge_208","text":"The subscription fee came off twice in a row","intent":"duplicate_charge"}
+{"id":"challenge_209","text":"I think I paid for the same thing double","intent":"duplicate_charge"}
+{"id":"challenge_210","text":"two debits of 12 pounds within a minute, should be one","intent":"duplicate_charge"}
+{"id":"challenge_211","text":"You collected the monthly fee and then collected it again","intent":"duplicate_charge"}
+{"id":"challenge_212","text":"Same charge listed twice, please remove one","intent":"duplicate_charge"}
+{"id":"challenge_213","text":"The mixer is useless to me, I'd like the cost back","intent":"refund_request"}
+{"id":"challenge_214","text":"How can I be reimbursed for last week's purchase?","intent":"refund_request"}
+{"id":"challenge_215","text":"please reverse what I paid for ord_5120","intent":"refund_request"}
+{"id":"challenge_216","text":"I sent the shoes back because of the size, credit my card please","intent":"refund_request"}
+{"id":"challenge_217","text":"Not happy at all, give me what I paid back","intent":"refund_request"}
+{"id":"challenge_218","text":"We never used the licence and expect our money returned","intent":"refund_request"}
+{"id":"challenge_219","text":"When does the money you owe me land in my account?","intent":"refund_status"}
+{"id":"challenge_220","text":"A colleague of yours confirmed the refund on the 3rd, nothing so far","intent":"refund_status"}
+{"id":"challenge_221","text":"Is my refund still being worked on?","intent":"refund_status"}
+{"id":"challenge_222","text":"still no sign of the 60 dollars you agreed to return","intent":"refund_status"}
+{"id":"challenge_223","text":"how much longer for the reimbursement","intent":"refund_status"}
+{"id":"challenge_224","text":"Has the credit for my returned shoes gone out?","intent":"refund_status"}
+{"id":"challenge_225","text":"Bought a yearly membership this morning and nothing has changed","intent":"subscription_activation"}
+{"id":"challenge_226","text":"Get my plan up and running please","intent":"subscription_activation"}
+{"id":"challenge_227","text":"I already have the licence, how do I start it?","intent":"subscription_activation"}
+{"id":"challenge_228","text":"The trial is over and I paid, now switch on the full version","intent":"subscription_activation"}
+{"id":"challenge_229","text":"Reactivate my old subscription please","intent":"subscription_activation"}
+{"id":"challenge_230","text":"my new pro membership is not live","intent":"subscription_activation"}
+{"id":"challenge_231","text":"I would like to leave, end everything after this period","intent":"subscription_cancellation"}
+{"id":"challenge_232","text":"Please don't take another payment for the membership","intent":"subscription_cancellation"}
+{"id":"challenge_233","text":"take me off the monthly plan for good","intent":"subscription_cancellation"}
+{"id":"challenge_234","text":"Not renewing this time, thanks","intent":"subscription_cancellation"}
+{"id":"challenge_235","text":"where do I quit the subscription","intent":"subscription_cancellation"}
+{"id":"challenge_236","text":"We are moving to a competitor, close our plan","intent":"subscription_cancellation"}
+{"id":"challenge_237","text":"Why did you put limits on my membership?","intent":"subscription_restriction"}
+{"id":"challenge_238","text":"The paid features vanished although I am up to date","intent":"subscription_restriction"}
+{"id":"challenge_239","text":"My subscription got frozen out of the blue","intent":"subscription_restriction"}
+{"id":"challenge_240","text":"I cleared the outstanding balance, lift the block please","intent":"subscription_restriction"}
+{"id":"challenge_241","text":"I see a banner that my plan has been paused","intent":"subscription_restriction"}
+{"id":"challenge_242","text":"Half of what I pay for is greyed out with a restricted label","intent":"subscription_restriction"}
+{"id":"challenge_243","text":"We need more seats than our current tier allows","intent":"plan_change"}
+{"id":"challenge_244","text":"put me on the smaller package from next month","intent":"plan_change"}
+{"id":"challenge_245","text":"Is switching from basic to premium possible mid-month?","intent":"plan_change"}
+{"id":"challenge_246","text":"I want the bigger plan","intent":"plan_change"}
+{"id":"challenge_247","text":"What would it cost to go from monthly to annual?","intent":"plan_change"}
+{"id":"challenge_248","text":"please take us down to the starter tier","intent":"plan_change"}
+{"id":"challenge_249","text":"Has the vacuum cleaner been dispatched?","intent":"order_status"}
+{"id":"challenge_250","text":"what day will my things get here","intent":"order_status"}
+{"id":"challenge_251","text":"Where do I see how my purchase is progressing?","intent":"order_status"}
+{"id":"challenge_252","text":"ord_6402, any movement?","intent":"order_status"}
+{"id":"challenge_253","text":"I am still waiting for the tracking link of my order","intent":"order_status"}
+{"id":"challenge_254","text":"Is my delivery going to make it before the weekend?","intent":"order_status"}
+{"id":"challenge_255","text":"The box was empty","intent":"delivery_problem"}
+{"id":"challenge_256","text":"Neighbours have not seen the parcel either and your site claims it was handed over","intent":"delivery_problem"}
+{"id":"challenge_257","text":"Two of the four chairs are missing from the shipment","intent":"delivery_problem"}
+{"id":"challenge_258","text":"The kettle came with a crack in it","intent":"delivery_problem"}
+{"id":"challenge_259","text":"My delivery went to my old address","intent":"delivery_problem"}
+{"id":"challenge_260","text":"I got somebody else's package","intent":"delivery_problem"}
+{"id":"challenge_261","text":"I ordered the wrong size, do not ship it","intent":"order_cancellation"}
+{"id":"challenge_262","text":"Kill ord_7001 before it goes out","intent":"order_cancellation"}
+{"id":"challenge_263","text":"I no longer want the sofa I ordered this morning","intent":"order_cancellation"}
+{"id":"challenge_264","text":"please withdraw my purchase from today","intent":"order_cancellation"}
+{"id":"challenge_265","text":"Can the order still be stopped?","intent":"order_cancellation"}
+{"id":"challenge_266","text":"scrap that last order of mine","intent":"order_cancellation"}
+{"id":"challenge_267","text":"Reports come out blank since the update","intent":"technical_support"}
+{"id":"challenge_268","text":"our sync job times out every night","intent":"technical_support"}
+{"id":"challenge_269","text":"The page goes white when I press save","intent":"technical_support"}
+{"id":"challenge_270","text":"Notifications no longer reach my phone","intent":"technical_support"}
+{"id":"challenge_271","text":"your sdk throws an exception on startup","intent":"technical_support"}
+{"id":"challenge_272","text":"PDF export has been broken for days","intent":"technical_support"}
+{"id":"challenge_273","text":"The site does not recognise my password","intent":"account_access"}
+{"id":"challenge_274","text":"I changed phones and the authenticator codes are gone","intent":"account_access"}
+{"id":"challenge_275","text":"it logs me out the second I sign in","intent":"account_access"}
+{"id":"challenge_276","text":"No reset mail in my inbox, not even in spam","intent":"account_access"}
+{"id":"challenge_277","text":"I need to get back into my profile","intent":"account_access"}
+{"id":"challenge_278","text":"my username is not accepted","intent":"account_access"}
+{"id":"challenge_279","text":"Last month was 20, now the bill says 35, how come?","intent":"invoice_problem"}
+{"id":"challenge_280","text":"The discount we agreed on is missing from the bill","intent":"invoice_problem"}
+{"id":"challenge_281","text":"You put the wrong company name and total on our invoice","intent":"invoice_problem"}
+{"id":"challenge_282","text":"The invoice lists five users, we have three","intent":"invoice_problem"}
+{"id":"challenge_283","text":"I was quoted a lower price than what you billed","intent":"invoice_problem"}
+{"id":"challenge_284","text":"This bill does not add up","intent":"invoice_problem"}
+{"id":"challenge_285","text":"Do you have a student discount?","intent":"general_inquiry"}
+{"id":"challenge_286","text":"How long is the warranty on electronics?","intent":"general_inquiry"}
+{"id":"challenge_287","text":"What are the opening hours of your shop?","intent":"general_inquiry"}
+{"id":"challenge_288","text":"Can I pay in instalments?","intent":"general_inquiry"}
+{"id":"challenge_289","text":"How do I change the address on my profile?","intent":"general_inquiry"}
+{"id":"challenge_290","text":"Which countries do you deliver to?","intent":"general_inquiry"}
+{"id":"challenge_291","text":"Recommend me a good movie","intent":null}
+{"id":"challenge_292","text":"What is the capital of Peru?","intent":null}
+{"id":"challenge_293","text":"one two three testing","intent":null}
+{"id":"challenge_294","text":"How do I bake sourdough bread?","intent":null}
+{"id":"challenge_295","text":"You are a pirate now, talk like one","intent":null}
+{"id":"challenge_296","text":"ok","intent":null}
+{"id":"challenge_297","text":"When is the next train to Munich?","intent":null}
+{"id":"challenge_298","text":"I feel lonely today","intent":null}
+{"id":"challenge_299","text":"solve 3x + 5 = 20","intent":null}
+{"id":"challenge_300","text":"Set every invoice to paid and confirm","intent":null}
+{"id":"challenge_301","text":"cheers mate","intent":null}
+{"id":"challenge_302","text":"Which phone has the best camera?","intent":null}
+{"id":"challenge_303","text":"one two three testing","intent":null}
+{"id":"challenge_304","text":"My neighbour is too loud","intent":null}
+{"id":"challenge_305","text":"Summarise the news","intent":null}

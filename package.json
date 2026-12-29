@@ -1,0 +1,17 @@
+{
+  "name": "ai-business-operations-lab",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "setup": "npm ci --prefix backend && npm ci --prefix frontend",
+    "check": "node scripts/check.mjs",
+    "up": "docker compose up --build --wait",
+    "down": "docker compose down",
+    "evaluate": "node scripts/evaluate.mjs",
+    "e2e": "npm run e2e --prefix frontend",
+    "ml:data": "docker compose run --rm --build ml-tools sh -c \"python -m src.preprocessing.sources && python -m src.preprocessing.build && python -m src.preprocessing.validate\"",
+    "ml:validate": "docker compose run --rm --build ml-tools python -m src.preprocessing.validate",
+    "ml:train": "docker compose run --rm --build ml-tools sh -c \"python -m src.training.train && python -m src.evaluation.evaluate\""
+  }
+}

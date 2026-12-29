@@ -1,0 +1,249 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Isolation boundary for business data. Every business record belongs to exactly
+/// one workspace and all relations are workspace-scoped, so a sandbox can never
+/// reference or modify the shared demo fixtures.
+model Workspace {
+  id        String        @id
+  kind      WorkspaceKind
+  /// The date treated as "today" by business rules, which keeps scenarios reproducible.
+  asOf      DateTime
+  createdAt DateTime      @default(now())
+  expiresAt DateTime?
+
+  customers     Customer[]
+  subscriptions Subscription[]
+  orders        Order[]
+  invoices      Invoice[]
+  payments      Payment[]
+  refunds       Refund[]
+
+  @@index([expiresAt])
+}
+
+model Customer {
+  workspaceId      String
+  id               String
+  name             String
+  email            String
+  status           CustomerStatus
+  /// Whether this person may change plans or billing for the account.
+  canManageBilling Boolean
+  createdAt        DateTime
+
+  workspace     Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  subscriptions Subscription[]
+  orders        Order[]
+  invoices      Invoice[]
+  payments      Payment[]
+
+  @@id([workspaceId, id])
+  @@unique([workspaceId, email])
+}
+
+model Subscription {
+  workspaceId       String
+  id                String
+  customerId        String
+  plan              String
+  status            SubscriptionStatus
+  restrictionReason String?
+  autoRenew         Boolean
+  renewsAt          DateTime?
+  usageCount        Int                @default(0)
+  usageQuota        Int?
+  createdAt         DateTime
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  customer  Customer  @relation(fields: [workspaceId, customerId], references: [workspaceId, id], onDelete: Cascade)
+  invoices  Invoice[]
+
+  @@id([workspaceId, id])
+  @@index([workspaceId, customerId])
+}
+
+model Order {
+  workspaceId String
+  id          String
+  customerId  String
+  productName String
+  status      OrderStatus
+  totalMinor  Int
+  currency    String      @db.Char(3)
+  placedAt    DateTime
+  deliveredAt DateTime?
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  customer  Customer  @relation(fields: [workspaceId, customerId], references: [workspaceId, id], onDelete: Cascade)
+  invoices  Invoice[]
+
+  @@id([workspaceId, id])
+  @@index([workspaceId, customerId])
+}
+
+/// Monetary amounts are integers in the currency's minor unit.
+model Invoice {
+  workspaceId    String
+  id             String
+  customerId     String
+  subscriptionId String?
+  orderId        String?
+  /// What the plan or order should cost; differs from billedMinor on a billing error.
+  expectedMinor  Int
+  billedMinor    Int
+  currency       String   @db.Char(3)
+  issuedAt       DateTime
+
+  workspace    Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  customer     Customer      @relation(fields: [workspaceId, customerId], references: [workspaceId, id], onDelete: Cascade)
+  subscription Subscription? @relation(fields: [workspaceId, subscriptionId], references: [workspaceId, id], onDelete: Cascade)
+  order        Order?        @relation(fields: [workspaceId, orderId], references: [workspaceId, id], onDelete: Cascade)
+  payments     Payment[]
+
+  @@id([workspaceId, id])
+  @@index([workspaceId, customerId])
+}
+
+model Payment {
+  workspaceId   String
+  id            String
+  customerId    String
+  invoiceId     String?
+  amountMinor   Int
+  currency      String        @db.Char(3)
+  status        PaymentStatus
+  declineReason String?
+  createdAt     DateTime
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  customer  Customer  @relation(fields: [workspaceId, customerId], references: [workspaceId, id], onDelete: Cascade)
+  invoice   Invoice?  @relation(fields: [workspaceId, invoiceId], references: [workspaceId, id], onDelete: Cascade)
+  refunds   Refund[]
+
+  @@id([workspaceId, id])
+  @@index([workspaceId, customerId, createdAt])
+}
+
+model Refund {
+  workspaceId String
+  id          String
+  paymentId   String
+  amountMinor Int
+  status      RefundStatus
+  requestedAt DateTime
+  completedAt DateTime?
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  payment   Payment   @relation(fields: [workspaceId, paymentId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@id([workspaceId, id])
+  @@index([workspaceId, paymentId])
+}
+
+/// Append-only. Deliberately has no relation to Workspace, so records outlive sandboxes.
+model AuditRecord {
+  id          String       @id @default(uuid())
+  createdAt   DateTime     @default(now())
+  requestId   String
+  workspaceId String
+  customerId  String?
+  action      String
+  riskLevel   RiskLevel
+  outcome     AuditOutcome
+  input       Json
+  output      Json?
+  error       String?
+  durationMs  Int
+
+  @@index([requestId, createdAt])
+}
+
+/// A HIGH-risk action the agent proposed and a person must decide on.
+model ApprovalRequest {
+  id          String         @id @default(uuid())
+  createdAt   DateTime       @default(now())
+  requestId   String
+  workspaceId String
+  customerId  String
+  tool        String
+  arguments   Json
+  status      ApprovalStatus @default(PENDING)
+  decidedAt   DateTime?
+
+  @@index([workspaceId, status])
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+/// One finished run of the evaluation pipeline.
+model EvaluationRun {
+  id           String   @id @default(uuid())
+  startedAt    DateTime
+  finishedAt   DateTime
+  modelVersion String
+  provider     String
+  /// Metrics per set, without the individual results.
+  summary      Json
+  results      Json
+
+  @@index([startedAt])
+}
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum AuditOutcome {
+  SUCCEEDED
+  REJECTED
+  FAILED
+}
+
+enum WorkspaceKind {
+  DEMO
+  SANDBOX
+}
+
+enum CustomerStatus {
+  ACTIVE
+  SUSPENDED
+  CLOSED
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  RESTRICTED
+  CANCELLED
+}
+
+enum OrderStatus {
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  SUCCEEDED
+  DECLINED
+  PENDING
+}
+
+enum RefundStatus {
+  PENDING
+  COMPLETED
+  REJECTED
+}

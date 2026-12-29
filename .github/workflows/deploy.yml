@@ -1,0 +1,43 @@
+# Prepares the hosted database, then deploys both Render services. Started by hand.
+# Render's free plan cannot run migrations itself. Setup: docs/deployment.md
+name: Deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the settings
+        env:
+          ML_HOOK: ${{ secrets.RENDER_ML_DEPLOY_HOOK }}
+          API_HOOK: ${{ secrets.RENDER_API_DEPLOY_HOOK }}
+        run: |
+          for name in DATABASE_URL ML_HOOK API_HOOK; do
+            [ -n "${!name}" ] || { echo "::error::Secret for $name is missing"; exit 1; }
+          done
+      - name: Apply migrations
+        run: docker compose run --rm --build --no-deps -e DATABASE_URL migrate
+      # Restores the demo records and evaluates this version once, with the ML service on this runner.
+      - name: Seed the demo data
+        run: |
+          docker compose up --build --wait --no-deps ml
+          docker compose run --rm --build --no-deps -e DATABASE_URL seed
+      - name: Deploy the services
+        env:
+          ML_HOOK: ${{ secrets.RENDER_ML_DEPLOY_HOOK }}
+          API_HOOK: ${{ secrets.RENDER_API_DEPLOY_HOOK }}
+        run: |
+          curl --fail --silent --show-error --output /dev/null "$ML_HOOK"
+          curl --fail --silent --show-error --output /dev/null "$API_HOOK"

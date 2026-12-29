@@ -1,0 +1,129 @@
+{
+  "model_version": "1.0.0",
+  "trained_at": "2026-12-29T12:22:58+00:00",
+  "algorithm": "TF-IDF (words and characters) with multinomial logistic regression",
+  "scikit_learn_version": "1.10.0",
+  "artifact_sha256": "99895cbf69c9846ef1c2d2bf8c1ac88a208f33bf59df32277df37b66796b1f4d",
+  "dataset_sha256": "c27c77b069c539aef238faef6f39f36bbab6b34d97dd1c63f82cbe09aff5bb7a",
+  "intents": [
+    "account_access",
+    "delivery_problem",
+    "duplicate_charge",
+    "general_inquiry",
+    "invoice_problem",
+    "order_cancellation",
+    "order_status",
+    "payment_issue",
+    "plan_change",
+    "refund_request",
+    "refund_status",
+    "subscription_activation",
+    "subscription_cancellation",
+    "subscription_restriction",
+    "technical_support"
+  ],
+  "training_samples": 11017,
+  "confidence_threshold": 0.78,
+  "temperature": 0.2802,
+  "configuration": {
+    "seed": 20260101,
+    "class_weight": "balanced",
+    "target_accuracy_when_confident": 0.9,
+    "word_features": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_features": 30000
+    },
+    "char_features": {
+      "ngram_range": [
+        3,
+        5
+      ],
+      "min_df": 3,
+      "max_features": 50000
+    },
+    "selected": {
+      "alpha": 10.0,
+      "synthetic_weight": 10.0,
+      "development_macro_f1": 0.8328,
+      "validation_macro_f1": 0.8467
+    },
+    "candidates": [
+      {
+        "alpha": 0.3,
+        "synthetic_weight": 1.0,
+        "development_macro_f1": 0.7233,
+        "validation_macro_f1": 0.8901
+      },
+      {
+        "alpha": 0.3,
+        "synthetic_weight": 4.0,
+        "development_macro_f1": 0.8084,
+        "validation_macro_f1": 0.8926
+      },
+      {
+        "alpha": 0.3,
+        "synthetic_weight": 10.0,
+        "development_macro_f1": 0.7959,
+        "validation_macro_f1": 0.8956
+      },
+      {
+        "alpha": 1.0,
+        "synthetic_weight": 1.0,
+        "development_macro_f1": 0.6864,
+        "validation_macro_f1": 0.8934
+      },
+      {
+        "alpha": 1.0,
+        "synthetic_weight": 4.0,
+        "development_macro_f1": 0.793,
+        "validation_macro_f1": 0.8913
+      },
+      {
+        "alpha": 1.0,
+        "synthetic_weight": 10.0,
+        "development_macro_f1": 0.8084,
+        "validation_macro_f1": 0.8935
+      },
+      {
+        "alpha": 3.0,
+        "synthetic_weight": 1.0,
+        "development_macro_f1": 0.662,
+        "validation_macro_f1": 0.9002
+      },
+      {
+        "alpha": 3.0,
+        "synthetic_weight": 4.0,
+        "development_macro_f1": 0.7709,
+        "validation_macro_f1": 0.885
+      },
+      {
+        "alpha": 3.0,
+        "synthetic_weight": 10.0,
+        "development_macro_f1": 0.8084,
+        "validation_macro_f1": 0.8915
+      },
+      {
+        "alpha": 10.0,
+        "synthetic_weight": 1.0,
+        "development_macro_f1": 0.617,
+        "validation_macro_f1": 0.8538
+      },
+      {
+        "alpha": 10.0,
+        "synthetic_weight": 4.0,
+        "development_macro_f1": 0.7057,
+        "validation_macro_f1": 0.8504
+      },
+      {
+        "alpha": 10.0,
+        "synthetic_weight": 10.0,
+        "development_macro_f1": 0.8328,
+        "validation_macro_f1": 0.8467
+      }
+    ]
+  }
+}

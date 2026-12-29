@@ -1,0 +1,8 @@
+-r requirements.in
+pandas
+pandas-stubs
+scipy-stubs
+pytest
+httpx
+ruff
+mypy

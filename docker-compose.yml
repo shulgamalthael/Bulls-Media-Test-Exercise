@@ -1,0 +1,85 @@
+name: ai-business-operations-lab
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-lab}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab_local_only}
+      POSTGRES_DB: ${POSTGRES_DB:-business_ops_lab}
+    ports: ["127.0.0.1:${POSTGRES_PORT:-5432}:5432"]
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      # -h: the image's init phase listens only on the socket and must not count as ready
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    build: { context: ./backend, target: migrate }
+    environment: &backend-env
+      DATABASE_URL: postgresql://${POSTGRES_USER:-lab}:${POSTGRES_PASSWORD:-lab_local_only}@postgres:5432/${POSTGRES_DB:-business_ops_lab}
+      ML_SERVICE_URL: http://ml:8000
+      ML_TIMEOUT_MS: ${ML_TIMEOUT_MS:-3000}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-30}
+      AI_PROVIDER: ${AI_PROVIDER:-mock}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  # Resets the demo records on every start. The first start also evaluates the agent.
+  seed:
+    build: { context: ./backend, target: runtime }
+    command: ["node", "dist/seed.js"]
+    environment: *backend-env
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      # Only started, not healthy: a broken ML service must not keep the API down.
+      ml: { condition: service_started }
+
+  ml:
+    build: { context: ./ml, target: runtime }
+    ports: ["127.0.0.1:${ML_PORT:-8000}:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  # Offline data and training pipelines; see the ml:* npm scripts.
+  ml-tools:
+    profiles: [tools]
+    build: { context: ./ml, target: dev }
+    environment: { DATA_DIR: /data }
+    volumes: ["./ml:/app", "./data:/data"]
+
+  backend:
+    build: { context: ./backend, target: runtime }
+    environment: *backend-env
+    ports: ["127.0.0.1:${BACKEND_PORT:-4000}:4000"]
+    # The ML service is deliberately not a dependency: the API must run without it.
+    depends_on:
+      seed: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/api/v1/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:${FRONTEND_PORT:-3000}:3000"]
+    depends_on:
+      backend: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  postgres-data:

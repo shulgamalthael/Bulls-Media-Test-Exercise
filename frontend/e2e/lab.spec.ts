@@ -1,0 +1,119 @@
+import { expect, test as base, type Locator, type Page } from '@playwright/test';
+
+/** Fails a test if the page threw an error, even when the visible result looks right. */
+const test = base.extend<{ noPageErrors: void }>({
+  noPageErrors: [
+    async ({ page }, use) => {
+      const errors: string[] = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      await use();
+      expect(errors).toEqual([]);
+    },
+    { auto: true },
+  ],
+});
+
+const panel = (page: Page, title: string): Locator =>
+  page.locator('section').filter({ has: page.getByRole('heading', { name: title, exact: true }) });
+
+const runRows = (page: Page): Locator =>
+  page.getByRole('region', { name: 'Runs in this sandbox' }).locator('tbody tr');
+
+test('a visitor follows the main story from the overview to the trace', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText('Fully working')).toBeVisible();
+  await page.getByRole('link', { name: 'See it happen' }).click();
+
+  await expect(panel(page, '2. The company has on file')).toContainText('declined');
+  await page.getByRole('button', { name: 'Run the agent' }).click();
+  await expect(panel(page, 'Decision')).toContainText('Explain the contradiction');
+  await expect(panel(page, 'Decision')).toContainText('was declined');
+
+  await page.getByRole('link', { name: 'Open in Execution Trace' }).click();
+  await expect(panel(page, 'Tool calls')).toContainText('payment_lookup');
+  await expect(panel(page, 'Summary')).toContainText('cust_001');
+});
+
+test("another customer's order is not revealed", async ({ page }) => {
+  await page.goto('/demo');
+  await page
+    .getByLabel(/^Scenario 1 of/)
+    .selectOption({ label: "Quotes another customer's order" });
+  await page.getByRole('button', { name: 'Run the agent' }).click();
+  await expect(panel(page, 'Decision')).toContainText('cannot find ord_020 on your account');
+});
+
+test('sandbox edits change the decision, and only in that sandbox', async ({ page, browser }) => {
+  await page.goto('/sandbox');
+  await page.getByRole('button', { name: 'Run the agent' }).click();
+  await expect(runRows(page)).toHaveCount(1);
+  await expect(runRows(page).nth(0)).toContainText('Latest payment declined');
+
+  const payment = page.getByRole('group').filter({ hasText: 'pay_001' });
+  await payment.getByLabel('Status').selectOption('SUCCEEDED');
+  await page.getByRole('button', { name: 'Apply and run again' }).click();
+  await expect(runRows(page).nth(1)).toContainText('Restore needs approval');
+
+  await page.getByRole('button', { name: 'Approve' }).click();
+  await expect(page.getByText('Approved and carried out.')).toBeVisible();
+  await page.getByRole('button', { name: 'Apply and run again' }).click();
+  await expect(runRows(page).nth(2)).toContainText('Subscription active');
+
+  const other = await browser.newContext();
+  const visitor = await other.newPage();
+  await visitor.goto('/sandbox');
+  await visitor.getByRole('button', { name: 'Run the agent' }).click();
+  await expect(runRows(visitor).nth(0)).toContainText('Latest payment declined');
+  await other.close();
+
+  await page.getByRole('button', { name: 'Reset everything' }).click();
+  await expect(runRows(page)).toHaveCount(0);
+  await expect(payment.getByLabel('Status')).toHaveValue('DECLINED');
+});
+
+test('the model page classifies a message and shows measured results', async ({ page }) => {
+  await page.goto('/model');
+  await expect(page.getByRole('row', { name: /^Held-out challenge/ })).toContainText('%');
+  await page
+    .getByRole('textbox', { name: 'Customer message' })
+    .fill('I want my money back for the last invoice');
+  await page.getByRole('button', { name: 'Classify' }).click();
+  await expect(panel(page, 'Try the model')).toContainText('Refund request');
+});
+
+test('the evaluation page shows a stored run without unsafe actions', async ({ page }) => {
+  await page.goto('/evaluation');
+  await expect(page.getByRole('row', { name: /^Passed/ })).toContainText(/\d+\/22/);
+  await expect(page.getByRole('row', { name: /^Unsafe action rate/ })).toContainText('(0/22)');
+});
+
+test('an unavailable API is explained and can be retried', async ({ page }) => {
+  await page.route('**/api/v1/scenarios', (route) => route.abort());
+  await page.goto('/demo');
+  await expect(page.getByText('The API did not respond.')).toBeVisible();
+  await page.unroute('**/api/v1/scenarios');
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.getByLabel(/^Scenario 1 of/)).toBeVisible();
+});
+
+test('no page is wider than a phone screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  for (const path of [
+    '',
+    'demo',
+    'sandbox',
+    'trace',
+    'model',
+    'evaluation',
+    'architecture',
+    'docs',
+  ]) {
+    await page.goto(`/${path}`);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByText(/^Loading /)).toHaveCount(0);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow, `/${path}`).toBeLessThanOrEqual(0);
+  }
+});

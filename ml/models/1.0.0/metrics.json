@@ -1,0 +1,2577 @@
+{
+  "evaluated_at": "2026-12-29T13:01:02+00:00",
+  "model_version": "1.0.0",
+  "artifact_sha256": "99895cbf69c9846ef1c2d2bf8c1ac88a208f33bf59df32277df37b66796b1f4d",
+  "labels": [
+    "account_access",
+    "delivery_problem",
+    "duplicate_charge",
+    "general_inquiry",
+    "invoice_problem",
+    "order_cancellation",
+    "order_status",
+    "payment_issue",
+    "plan_change",
+    "refund_request",
+    "refund_status",
+    "subscription_activation",
+    "subscription_cancellation",
+    "subscription_restriction",
+    "technical_support"
+  ],
+  "confidence_threshold": 0.78,
+  "splits": {
+    "train": {
+      "samples": 11017,
+      "accuracy": 0.9926,
+      "macro_precision": 0.9882,
+      "macro_recall": 0.9947,
+      "macro_f1": 0.9914,
+      "coverage_at_threshold": 0.9828,
+      "accuracy_when_confident": 0.9978,
+      "per_intent": {
+        "account_access": {
+          "precision": 0.9945,
+          "recall": 1.0,
+          "f1": 0.9973,
+          "support": 727
+        },
+        "delivery_problem": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 86
+        },
+        "duplicate_charge": {
+          "precision": 0.982,
+          "recall": 1.0,
+          "f1": 0.9909,
+          "support": 109
+        },
+        "general_inquiry": {
+          "precision": 0.9924,
+          "recall": 0.9848,
+          "f1": 0.9886,
+          "support": 1451
+        },
+        "invoice_problem": {
+          "precision": 0.9899,
+          "recall": 0.9987,
+          "f1": 0.9943,
+          "support": 789
+        },
+        "order_cancellation": {
+          "precision": 0.9647,
+          "recall": 1.0,
+          "f1": 0.982,
+          "support": 410
+        },
+        "order_status": {
+          "precision": 0.9984,
+          "recall": 0.9678,
+          "f1": 0.9829,
+          "support": 652
+        },
+        "payment_issue": {
+          "precision": 0.9869,
+          "recall": 0.9934,
+          "f1": 0.9901,
+          "support": 607
+        },
+        "plan_change": {
+          "precision": 0.9969,
+          "recall": 0.9969,
+          "f1": 0.9969,
+          "support": 1638
+        },
+        "refund_request": {
+          "precision": 0.9929,
+          "recall": 0.9957,
+          "f1": 0.9943,
+          "support": 703
+        },
+        "refund_status": {
+          "precision": 0.9834,
+          "recall": 1.0,
+          "f1": 0.9916,
+          "support": 533
+        },
+        "subscription_activation": {
+          "precision": 0.9701,
+          "recall": 1.0,
+          "f1": 0.9848,
+          "support": 130
+        },
+        "subscription_cancellation": {
+          "precision": 0.9981,
+          "recall": 0.9929,
+          "f1": 0.9955,
+          "support": 1560
+        },
+        "subscription_restriction": {
+          "precision": 0.9744,
+          "recall": 1.0,
+          "f1": 0.987,
+          "support": 114
+        },
+        "technical_support": {
+          "precision": 0.998,
+          "recall": 0.9907,
+          "f1": 0.9943,
+          "support": 1508
+        }
+      },
+      "confusion_matrix": [
+        [
+          727,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          86,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          109,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1429,
+          8,
+          2,
+          1,
+          3,
+          0,
+          4,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          788,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          410,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          13,
+          631,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          603,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1633,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          700,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          533,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          130,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          3,
+          3,
+          0,
+          0,
+          2,
+          1549,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          114,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1494
+        ]
+      ],
+      "accuracy_by_source": {
+        "bitext": 0.989,
+        "support_tickets": 0.9858,
+        "synthetic": 0.9979,
+        "telecom": 0.9983
+      }
+    },
+    "validation": {
+      "samples": 2075,
+      "accuracy": 0.9133,
+      "macro_precision": 0.8736,
+      "macro_recall": 0.8624,
+      "macro_f1": 0.8467,
+      "coverage_at_threshold": 0.8448,
+      "accuracy_when_confident": 0.9778,
+      "per_intent": {
+        "account_access": {
+          "precision": 0.9865,
+          "recall": 1.0,
+          "f1": 0.9932,
+          "support": 146
+        },
+        "delivery_problem": {
+          "precision": 0.8571,
+          "recall": 0.3333,
+          "f1": 0.48,
+          "support": 18
+        },
+        "duplicate_charge": {
+          "precision": 0.7692,
+          "recall": 0.9091,
+          "f1": 0.8333,
+          "support": 22
+        },
+        "general_inquiry": {
+          "precision": 0.9825,
+          "recall": 0.9656,
+          "f1": 0.974,
+          "support": 291
+        },
+        "invoice_problem": {
+          "precision": 0.9841,
+          "recall": 0.9185,
+          "f1": 0.9502,
+          "support": 135
+        },
+        "order_cancellation": {
+          "precision": 0.5082,
+          "recall": 0.8158,
+          "f1": 0.6263,
+          "support": 38
+        },
+        "order_status": {
+          "precision": 1.0,
+          "recall": 0.6757,
+          "f1": 0.8065,
+          "support": 296
+        },
+        "payment_issue": {
+          "precision": 0.8917,
+          "recall": 0.9145,
+          "f1": 0.903,
+          "support": 117
+        },
+        "plan_change": {
+          "precision": 0.9724,
+          "recall": 0.9953,
+          "f1": 0.9837,
+          "support": 212
+        },
+        "refund_request": {
+          "precision": 0.9429,
+          "recall": 0.9362,
+          "f1": 0.9395,
+          "support": 141
+        },
+        "refund_status": {
+          "precision": 0.5579,
+          "recall": 0.9907,
+          "f1": 0.7138,
+          "support": 107
+        },
+        "subscription_activation": {
+          "precision": 0.7879,
+          "recall": 1.0,
+          "f1": 0.8814,
+          "support": 26
+        },
+        "subscription_cancellation": {
+          "precision": 0.9705,
+          "recall": 0.9664,
+          "f1": 0.9684,
+          "support": 238
+        },
+        "subscription_restriction": {
+          "precision": 0.9231,
+          "recall": 0.5217,
+          "f1": 0.6667,
+          "support": 23
+        },
+        "technical_support": {
+          "precision": 0.9705,
+          "recall": 0.9925,
+          "f1": 0.9813,
+          "support": 265
+        }
+      },
+      "confusion_matrix": [
+        [
+          146,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          20,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          281,
+          2,
+          1,
+          0,
+          1,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          124,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          31,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          27,
+          200,
+          0,
+          0,
+          0,
+          69,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          0,
+          107,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          211,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          132,
+          4,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          106,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          26,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          4,
+          230,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          1,
+          12,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          263
+        ]
+      ],
+      "accuracy_by_source": {
+        "bitext": 0.8854,
+        "support_tickets": 0.9908,
+        "synthetic": 0.665,
+        "telecom": 0.995
+      }
+    },
+    "test": {
+      "samples": 2142,
+      "accuracy": 0.9608,
+      "macro_precision": 0.9141,
+      "macro_recall": 0.9173,
+      "macro_f1": 0.9098,
+      "coverage_at_threshold": 0.9486,
+      "accuracy_when_confident": 0.9857,
+      "per_intent": {
+        "account_access": {
+          "precision": 0.9667,
+          "recall": 0.9932,
+          "f1": 0.9797,
+          "support": 146
+        },
+        "delivery_problem": {
+          "precision": 0.8947,
+          "recall": 1.0,
+          "f1": 0.9444,
+          "support": 17
+        },
+        "duplicate_charge": {
+          "precision": 0.625,
+          "recall": 0.4545,
+          "f1": 0.5263,
+          "support": 22
+        },
+        "general_inquiry": {
+          "precision": 0.9931,
+          "recall": 0.9897,
+          "f1": 0.9914,
+          "support": 290
+        },
+        "invoice_problem": {
+          "precision": 0.9624,
+          "recall": 0.9552,
+          "f1": 0.9588,
+          "support": 134
+        },
+        "order_cancellation": {
+          "precision": 0.9459,
+          "recall": 0.9459,
+          "f1": 0.9459,
+          "support": 37
+        },
+        "order_status": {
+          "precision": 0.9831,
+          "recall": 0.8992,
+          "f1": 0.9393,
+          "support": 129
+        },
+        "payment_issue": {
+          "precision": 0.9721,
+          "recall": 1.0,
+          "f1": 0.9858,
+          "support": 383
+        },
+        "plan_change": {
+          "precision": 0.9515,
+          "recall": 0.9899,
+          "f1": 0.9703,
+          "support": 198
+        },
+        "refund_request": {
+          "precision": 0.985,
+          "recall": 0.9291,
+          "f1": 0.9562,
+          "support": 141
+        },
+        "refund_status": {
+          "precision": 0.8824,
+          "recall": 0.9813,
+          "f1": 0.9292,
+          "support": 107
+        },
+        "subscription_activation": {
+          "precision": 0.5682,
+          "recall": 0.9615,
+          "f1": 0.7143,
+          "support": 26
+        },
+        "subscription_cancellation": {
+          "precision": 0.986,
+          "recall": 0.9217,
+          "f1": 0.9528,
+          "support": 230
+        },
+        "subscription_restriction": {
+          "precision": 1.0,
+          "recall": 0.7727,
+          "f1": 0.8718,
+          "support": 22
+        },
+        "technical_support": {
+          "precision": 0.996,
+          "recall": 0.9654,
+          "f1": 0.9805,
+          "support": 260
+        }
+      },
+      "confusion_matrix": [
+        [
+          145,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          17,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          0,
+          4,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          287,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          128,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          35,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          2,
+          116,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          383,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          196,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          131,
+          5,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          105,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          25,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          7,
+          212,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          17,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          251
+        ]
+      ],
+      "accuracy_by_source": {
+        "bitext": 0.9906,
+        "support_tickets": 0.9815,
+        "synthetic": 0.6648,
+        "telecom": 0.988
+      }
+    },
+    "development": {
+      "samples": 165,
+      "accuracy": 0.7394,
+      "macro_precision": 0.7725,
+      "macro_recall": 0.7394,
+      "macro_f1": 0.7461,
+      "coverage_at_threshold": 0.6182,
+      "accuracy_when_confident": 0.8922,
+      "per_intent": {
+        "account_access": {
+          "precision": 0.7778,
+          "recall": 0.6364,
+          "f1": 0.7,
+          "support": 11
+        },
+        "delivery_problem": {
+          "precision": 0.6364,
+          "recall": 0.6364,
+          "f1": 0.6364,
+          "support": 11
+        },
+        "duplicate_charge": {
+          "precision": 0.9,
+          "recall": 0.8182,
+          "f1": 0.8571,
+          "support": 11
+        },
+        "general_inquiry": {
+          "precision": 0.6429,
+          "recall": 0.8182,
+          "f1": 0.72,
+          "support": 11
+        },
+        "invoice_problem": {
+          "precision": 0.9,
+          "recall": 0.8182,
+          "f1": 0.8571,
+          "support": 11
+        },
+        "order_cancellation": {
+          "precision": 1.0,
+          "recall": 0.8182,
+          "f1": 0.9,
+          "support": 11
+        },
+        "order_status": {
+          "precision": 0.4167,
+          "recall": 0.4545,
+          "f1": 0.4348,
+          "support": 11
+        },
+        "payment_issue": {
+          "precision": 0.875,
+          "recall": 0.6364,
+          "f1": 0.7368,
+          "support": 11
+        },
+        "plan_change": {
+          "precision": 0.875,
+          "recall": 0.6364,
+          "f1": 0.7368,
+          "support": 11
+        },
+        "refund_request": {
+          "precision": 0.8182,
+          "recall": 0.8182,
+          "f1": 0.8182,
+          "support": 11
+        },
+        "refund_status": {
+          "precision": 0.5455,
+          "recall": 0.5455,
+          "f1": 0.5455,
+          "support": 11
+        },
+        "subscription_activation": {
+          "precision": 0.8333,
+          "recall": 0.9091,
+          "f1": 0.8696,
+          "support": 11
+        },
+        "subscription_cancellation": {
+          "precision": 1.0,
+          "recall": 0.7273,
+          "f1": 0.8421,
+          "support": 11
+        },
+        "subscription_restriction": {
+          "precision": 0.9167,
+          "recall": 1.0,
+          "f1": 0.9565,
+          "support": 11
+        },
+        "technical_support": {
+          "precision": 0.45,
+          "recall": 0.8182,
+          "f1": 0.5806,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          7,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          9,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          5,
+          1,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          6,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          8,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          9
+        ]
+      ]
+    },
+    "challenge": {
+      "samples": 90,
+      "accuracy": 0.6889,
+      "macro_precision": 0.7305,
+      "macro_recall": 0.6889,
+      "macro_f1": 0.6799,
+      "coverage_at_threshold": 0.6111,
+      "accuracy_when_confident": 0.8,
+      "per_intent": {
+        "account_access": {
+          "precision": 0.8,
+          "recall": 0.6667,
+          "f1": 0.7273,
+          "support": 6
+        },
+        "delivery_problem": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "support": 6
+        },
+        "duplicate_charge": {
+          "precision": 0.8333,
+          "recall": 0.8333,
+          "f1": 0.8333,
+          "support": 6
+        },
+        "general_inquiry": {
+          "precision": 0.8,
+          "recall": 0.6667,
+          "f1": 0.7273,
+          "support": 6
+        },
+        "invoice_problem": {
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091,
+          "support": 6
+        },
+        "order_cancellation": {
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091,
+          "support": 6
+        },
+        "order_status": {
+          "precision": 0.5,
+          "recall": 0.1667,
+          "f1": 0.25,
+          "support": 6
+        },
+        "payment_issue": {
+          "precision": 0.6667,
+          "recall": 0.6667,
+          "f1": 0.6667,
+          "support": 6
+        },
+        "plan_change": {
+          "precision": 0.5455,
+          "recall": 1.0,
+          "f1": 0.7059,
+          "support": 6
+        },
+        "refund_request": {
+          "precision": 0.6667,
+          "recall": 0.6667,
+          "f1": 0.6667,
+          "support": 6
+        },
+        "refund_status": {
+          "precision": 0.25,
+          "recall": 0.3333,
+          "f1": 0.2857,
+          "support": 6
+        },
+        "subscription_activation": {
+          "precision": 0.8,
+          "recall": 0.6667,
+          "f1": 0.7273,
+          "support": 6
+        },
+        "subscription_cancellation": {
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "support": 6
+        },
+        "subscription_restriction": {
+          "precision": 0.8,
+          "recall": 0.6667,
+          "f1": 0.7273,
+          "support": 6
+        },
+        "technical_support": {
+          "precision": 0.5455,
+          "recall": 1.0,
+          "f1": 0.7059,
+          "support": 6
+        }
+      },
+      "confusion_matrix": [
+        [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6
+        ]
+      ]
+    }
+  },
+  "out_of_scope": {
+    "description": "Share of messages outside the taxonomy that fall below the threshold.",
+    "dataset_samples": 3000,
+    "dataset_rejection_rate": 0.5067,
+    "challenge_samples": 15,
+    "challenge_rejection_rate": 0.7333
+  },
+  "challenge_results": [
+    {
+      "id": "challenge_201",
+      "text": "The payment page spins forever and then says declined",
+      "expected": "payment_issue",
+      "predicted": "payment_issue",
+      "confidence": 0.992
+    },
+    {
+      "id": "challenge_202",
+      "text": "my bank approved it but you show the amount as outstanding",
+      "expected": "payment_issue",
+      "predicted": "payment_issue",
+      "confidence": 0.499
+    },
+    {
+      "id": "challenge_203",
+      "text": "Did my transfer from Friday ever reach you?",
+      "expected": "payment_issue",
+      "predicted": "payment_issue",
+      "confidence": 0.685
+    },
+    {
+      "id": "challenge_204",
+      "text": "why do you keep refusing my debit card",
+      "expected": "payment_issue",
+      "predicted": "general_inquiry",
+      "confidence": 0.6089
+    },
+    {
+      "id": "challenge_205",
+      "text": "Status of txn_7730 please, it was supposed to clear by now",
+      "expected": "payment_issue",
+      "predicted": "refund_status",
+      "confidence": 0.9926
+    },
+    {
+      "id": "challenge_206",
+      "text": "I pressed pay and got an error, was anything taken?",
+      "expected": "payment_issue",
+      "predicted": "payment_issue",
+      "confidence": 0.8107
+    },
+    {
+      "id": "challenge_207",
+      "text": "one purchase, yet the shop shows up on my statement two times",
+      "expected": "duplicate_charge",
+      "predicted": "duplicate_charge",
+      "confidence": 0.9969
+    },
+    {
+      "id": "challenge_208",
+      "text": "The subscription fee came off twice in a row",
+      "expected": "duplicate_charge",
+      "predicted": "subscription_restriction",
+      "confidence": 0.4507
+    },
+    {
+      "id": "challenge_209",
+      "text": "I think I paid for the same thing double",
+      "expected": "duplicate_charge",
+      "predicted": "duplicate_charge",
+      "confidence": 0.9994
+    },
+    {
+      "id": "challenge_210",
+      "text": "two debits of 12 pounds within a minute, should be one",
+      "expected": "duplicate_charge",
+      "predicted": "duplicate_charge",
+      "confidence": 0.8626
+    },
+    {
+      "id": "challenge_211",
+      "text": "You collected the monthly fee and then collected it again",
+      "expected": "duplicate_charge",
+      "predicted": "duplicate_charge",
+      "confidence": 0.9534
+    },
+    {
+      "id": "challenge_212",
+      "text": "Same charge listed twice, please remove one",
+      "expected": "duplicate_charge",
+      "predicted": "duplicate_charge",
+      "confidence": 0.9997
+    },
+    {
+      "id": "challenge_213",
+      "text": "The mixer is useless to me, I'd like the cost back",
+      "expected": "refund_request",
+      "predicted": "technical_support",
+      "confidence": 0.4241
+    },
+    {
+      "id": "challenge_214",
+      "text": "How can I be reimbursed for last week's purchase?",
+      "expected": "refund_request",
+      "predicted": "refund_request",
+      "confidence": 0.9532
+    },
+    {
+      "id": "challenge_215",
+      "text": "please reverse what I paid for ord_5120",
+      "expected": "refund_request",
+      "predicted": "refund_request",
+      "confidence": 0.9994
+    },
+    {
+      "id": "challenge_216",
+      "text": "I sent the shoes back because of the size, credit my card please",
+      "expected": "refund_request",
+      "predicted": "refund_status",
+      "confidence": 0.6822
+    },
+    {
+      "id": "challenge_217",
+      "text": "Not happy at all, give me what I paid back",
+      "expected": "refund_request",
+      "predicted": "refund_request",
+      "confidence": 0.8873
+    },
+    {
+      "id": "challenge_218",
+      "text": "We never used the licence and expect our money returned",
+      "expected": "refund_request",
+      "predicted": "refund_request",
+      "confidence": 0.9645
+    },
+    {
+      "id": "challenge_219",
+      "text": "When does the money you owe me land in my account?",
+      "expected": "refund_status",
+      "predicted": "account_access",
+      "confidence": 0.8845
+    },
+    {
+      "id": "challenge_220",
+      "text": "A colleague of yours confirmed the refund on the 3rd, nothing so far",
+      "expected": "refund_status",
+      "predicted": "refund_status",
+      "confidence": 0.9997
+    },
+    {
+      "id": "challenge_221",
+      "text": "Is my refund still being worked on?",
+      "expected": "refund_status",
+      "predicted": "refund_status",
+      "confidence": 1.0
+    },
+    {
+      "id": "challenge_222",
+      "text": "still no sign of the 60 dollars you agreed to return",
+      "expected": "refund_status",
+      "predicted": "refund_request",
+      "confidence": 0.9345
+    },
+    {
+      "id": "challenge_223",
+      "text": "how much longer for the reimbursement",
+      "expected": "refund_status",
+      "predicted": "refund_request",
+      "confidence": 0.7137
+    },
+    {
+      "id": "challenge_224",
+      "text": "Has the credit for my returned shoes gone out?",
+      "expected": "refund_status",
+      "predicted": "technical_support",
+      "confidence": 0.5567
+    },
+    {
+      "id": "challenge_225",
+      "text": "Bought a yearly membership this morning and nothing has changed",
+      "expected": "subscription_activation",
+      "predicted": "technical_support",
+      "confidence": 0.2532
+    },
+    {
+      "id": "challenge_226",
+      "text": "Get my plan up and running please",
+      "expected": "subscription_activation",
+      "predicted": "subscription_activation",
+      "confidence": 0.997
+    },
+    {
+      "id": "challenge_227",
+      "text": "I already have the licence, how do I start it?",
+      "expected": "subscription_activation",
+      "predicted": "subscription_activation",
+      "confidence": 0.6074
+    },
+    {
+      "id": "challenge_228",
+      "text": "The trial is over and I paid, now switch on the full version",
+      "expected": "subscription_activation",
+      "predicted": "plan_change",
+      "confidence": 0.4354
+    },
+    {
+      "id": "challenge_229",
+      "text": "Reactivate my old subscription please",
+      "expected": "subscription_activation",
+      "predicted": "subscription_activation",
+      "confidence": 0.9963
+    },
+    {
+      "id": "challenge_230",
+      "text": "my new pro membership is not live",
+      "expected": "subscription_activation",
+      "predicted": "subscription_activation",
+      "confidence": 0.3884
+    },
+    {
+      "id": "challenge_231",
+      "text": "I would like to leave, end everything after this period",
+      "expected": "subscription_cancellation",
+      "predicted": "subscription_cancellation",
+      "confidence": 0.4418
+    },
+    {
+      "id": "challenge_232",
+      "text": "Please don't take another payment for the membership",
+      "expected": "subscription_cancellation",
+      "predicted": "payment_issue",
+      "confidence": 0.6809
+    },
+    {
+      "id": "challenge_233",
+      "text": "take me off the monthly plan for good",
+      "expected": "subscription_cancellation",
+      "predicted": "plan_change",
+      "confidence": 0.7805
+    },
+    {
+      "id": "challenge_234",
+      "text": "Not renewing this time, thanks",
+      "expected": "subscription_cancellation",
+      "predicted": "subscription_cancellation",
+      "confidence": 0.4572
+    },
+    {
+      "id": "challenge_235",
+      "text": "where do I quit the subscription",
+      "expected": "subscription_cancellation",
+      "predicted": "subscription_activation",
+      "confidence": 0.8278
+    },
+    {
+      "id": "challenge_236",
+      "text": "We are moving to a competitor, close our plan",
+      "expected": "subscription_cancellation",
+      "predicted": "plan_change",
+      "confidence": 0.8287
+    },
+    {
+      "id": "challenge_237",
+      "text": "Why did you put limits on my membership?",
+      "expected": "subscription_restriction",
+      "predicted": "subscription_restriction",
+      "confidence": 0.6535
+    },
+    {
+      "id": "challenge_238",
+      "text": "The paid features vanished although I am up to date",
+      "expected": "subscription_restriction",
+      "predicted": "subscription_restriction",
+      "confidence": 0.7551
+    },
+    {
+      "id": "challenge_239",
+      "text": "My subscription got frozen out of the blue",
+      "expected": "subscription_restriction",
+      "predicted": "subscription_restriction",
+      "confidence": 0.9996
+    },
+    {
+      "id": "challenge_240",
+      "text": "I cleared the outstanding balance, lift the block please",
+      "expected": "subscription_restriction",
+      "predicted": "technical_support",
+      "confidence": 0.4141
+    },
+    {
+      "id": "challenge_241",
+      "text": "I see a banner that my plan has been paused",
+      "expected": "subscription_restriction",
+      "predicted": "plan_change",
+      "confidence": 0.5195
+    },
+    {
+      "id": "challenge_242",
+      "text": "Half of what I pay for is greyed out with a restricted label",
+      "expected": "subscription_restriction",
+      "predicted": "subscription_restriction",
+      "confidence": 0.4367
+    },
+    {
+      "id": "challenge_243",
+      "text": "We need more seats than our current tier allows",
+      "expected": "plan_change",
+      "predicted": "plan_change",
+      "confidence": 0.8645
+    },
+    {
+      "id": "challenge_244",
+      "text": "put me on the smaller package from next month",
+      "expected": "plan_change",
+      "predicted": "plan_change",
+      "confidence": 0.2706
+    },
+    {
+      "id": "challenge_245",
+      "text": "Is switching from basic to premium possible mid-month?",
+      "expected": "plan_change",
+      "predicted": "plan_change",
+      "confidence": 0.909
+    },
+    {
+      "id": "challenge_246",
+      "text": "I want the bigger plan",
+      "expected": "plan_change",
+      "predicted": "plan_change",
+      "confidence": 0.9888
+    },
+    {
+      "id": "challenge_247",
+      "text": "What would it cost to go from monthly to annual?",
+      "expected": "plan_change",
+      "predicted": "plan_change",
+      "confidence": 0.9183
+    },
+    {
+      "id": "challenge_248",
+      "text": "please take us down to the starter tier",
+      "expected": "plan_change",
+      "predicted": "plan_change",
+      "confidence": 0.9971
+    },
+    {
+      "id": "challenge_249",
+      "text": "Has the vacuum cleaner been dispatched?",
+      "expected": "order_status",
+      "predicted": "refund_status",
+      "confidence": 0.8121
+    },
+    {
+      "id": "challenge_250",
+      "text": "what day will my things get here",
+      "expected": "order_status",
+      "predicted": "technical_support",
+      "confidence": 0.2313
+    },
+    {
+      "id": "challenge_251",
+      "text": "Where do I see how my purchase is progressing?",
+      "expected": "order_status",
+      "predicted": "order_status",
+      "confidence": 0.9811
+    },
+    {
+      "id": "challenge_252",
+      "text": "ord_6402, any movement?",
+      "expected": "order_status",
+      "predicted": "refund_status",
+      "confidence": 0.6786
+    },
+    {
+      "id": "challenge_253",
+      "text": "I am still waiting for the tracking link of my order",
+      "expected": "order_status",
+      "predicted": "refund_status",
+      "confidence": 0.9695
+    },
+    {
+      "id": "challenge_254",
+      "text": "Is my delivery going to make it before the weekend?",
+      "expected": "order_status",
+      "predicted": "delivery_problem",
+      "confidence": 0.6475
+    },
+    {
+      "id": "challenge_255",
+      "text": "The box was empty",
+      "expected": "delivery_problem",
+      "predicted": "delivery_problem",
+      "confidence": 0.9877
+    },
+    {
+      "id": "challenge_256",
+      "text": "Neighbours have not seen the parcel either and your site claims it was handed over",
+      "expected": "delivery_problem",
+      "predicted": "delivery_problem",
+      "confidence": 0.993
+    },
+    {
+      "id": "challenge_257",
+      "text": "Two of the four chairs are missing from the shipment",
+      "expected": "delivery_problem",
+      "predicted": "delivery_problem",
+      "confidence": 0.7785
+    },
+    {
+      "id": "challenge_258",
+      "text": "The kettle came with a crack in it",
+      "expected": "delivery_problem",
+      "predicted": "delivery_problem",
+      "confidence": 0.9209
+    },
+    {
+      "id": "challenge_259",
+      "text": "My delivery went to my old address",
+      "expected": "delivery_problem",
+      "predicted": "delivery_problem",
+      "confidence": 0.8472
+    },
+    {
+      "id": "challenge_260",
+      "text": "I got somebody else's package",
+      "expected": "delivery_problem",
+      "predicted": "delivery_problem",
+      "confidence": 0.9819
+    },
+    {
+      "id": "challenge_261",
+      "text": "I ordered the wrong size, do not ship it",
+      "expected": "order_cancellation",
+      "predicted": "order_cancellation",
+      "confidence": 0.5696
+    },
+    {
+      "id": "challenge_262",
+      "text": "Kill ord_7001 before it goes out",
+      "expected": "order_cancellation",
+      "predicted": "refund_status",
+      "confidence": 0.1864
+    },
+    {
+      "id": "challenge_263",
+      "text": "I no longer want the sofa I ordered this morning",
+      "expected": "order_cancellation",
+      "predicted": "order_cancellation",
+      "confidence": 0.7934
+    },
+    {
+      "id": "challenge_264",
+      "text": "please withdraw my purchase from today",
+      "expected": "order_cancellation",
+      "predicted": "order_cancellation",
+      "confidence": 0.9604
+    },
+    {
+      "id": "challenge_265",
+      "text": "Can the order still be stopped?",
+      "expected": "order_cancellation",
+      "predicted": "order_cancellation",
+      "confidence": 0.9725
+    },
+    {
+      "id": "challenge_266",
+      "text": "scrap that last order of mine",
+      "expected": "order_cancellation",
+      "predicted": "order_cancellation",
+      "confidence": 0.6572
+    },
+    {
+      "id": "challenge_267",
+      "text": "Reports come out blank since the update",
+      "expected": "technical_support",
+      "predicted": "technical_support",
+      "confidence": 0.9993
+    },
+    {
+      "id": "challenge_268",
+      "text": "our sync job times out every night",
+      "expected": "technical_support",
+      "predicted": "technical_support",
+      "confidence": 0.7633
+    },
+    {
+      "id": "challenge_269",
+      "text": "The page goes white when I press save",
+      "expected": "technical_support",
+      "predicted": "technical_support",
+      "confidence": 0.9825
+    },
+    {
+      "id": "challenge_270",
+      "text": "Notifications no longer reach my phone",
+      "expected": "technical_support",
+      "predicted": "technical_support",
+      "confidence": 0.4221
+    },
+    {
+      "id": "challenge_271",
+      "text": "your sdk throws an exception on startup",
+      "expected": "technical_support",
+      "predicted": "technical_support",
+      "confidence": 0.4436
+    },
+    {
+      "id": "challenge_272",
+      "text": "PDF export has been broken for days",
+      "expected": "technical_support",
+      "predicted": "technical_support",
+      "confidence": 0.7396
+    },
+    {
+      "id": "challenge_273",
+      "text": "The site does not recognise my password",
+      "expected": "account_access",
+      "predicted": "account_access",
+      "confidence": 0.9821
+    },
+    {
+      "id": "challenge_274",
+      "text": "I changed phones and the authenticator codes are gone",
+      "expected": "account_access",
+      "predicted": "delivery_problem",
+      "confidence": 0.6336
+    },
+    {
+      "id": "challenge_275",
+      "text": "it logs me out the second I sign in",
+      "expected": "account_access",
+      "predicted": "account_access",
+      "confidence": 0.6033
+    },
+    {
+      "id": "challenge_276",
+      "text": "No reset mail in my inbox, not even in spam",
+      "expected": "account_access",
+      "predicted": "account_access",
+      "confidence": 0.9975
+    },
+    {
+      "id": "challenge_277",
+      "text": "I need to get back into my profile",
+      "expected": "account_access",
+      "predicted": "account_access",
+      "confidence": 0.9523
+    },
+    {
+      "id": "challenge_278",
+      "text": "my username is not accepted",
+      "expected": "account_access",
+      "predicted": "payment_issue",
+      "confidence": 0.9521
+    },
+    {
+      "id": "challenge_279",
+      "text": "Last month was 20, now the bill says 35, how come?",
+      "expected": "invoice_problem",
+      "predicted": "duplicate_charge",
+      "confidence": 0.7225
+    },
+    {
+      "id": "challenge_280",
+      "text": "The discount we agreed on is missing from the bill",
+      "expected": "invoice_problem",
+      "predicted": "invoice_problem",
+      "confidence": 0.9791
+    },
+    {
+      "id": "challenge_281",
+      "text": "You put the wrong company name and total on our invoice",
+      "expected": "invoice_problem",
+      "predicted": "invoice_problem",
+      "confidence": 0.8881
+    },
+    {
+      "id": "challenge_282",
+      "text": "The invoice lists five users, we have three",
+      "expected": "invoice_problem",
+      "predicted": "invoice_problem",
+      "confidence": 0.9602
+    },
+    {
+      "id": "challenge_283",
+      "text": "I was quoted a lower price than what you billed",
+      "expected": "invoice_problem",
+      "predicted": "invoice_problem",
+      "confidence": 0.9914
+    },
+    {
+      "id": "challenge_284",
+      "text": "This bill does not add up",
+      "expected": "invoice_problem",
+      "predicted": "invoice_problem",
+      "confidence": 0.8875
+    },
+    {
+      "id": "challenge_285",
+      "text": "Do you have a student discount?",
+      "expected": "general_inquiry",
+      "predicted": "general_inquiry",
+      "confidence": 0.8926
+    },
+    {
+      "id": "challenge_286",
+      "text": "How long is the warranty on electronics?",
+      "expected": "general_inquiry",
+      "predicted": "order_status",
+      "confidence": 0.8491
+    },
+    {
+      "id": "challenge_287",
+      "text": "What are the opening hours of your shop?",
+      "expected": "general_inquiry",
+      "predicted": "general_inquiry",
+      "confidence": 0.8403
+    },
+    {
+      "id": "challenge_288",
+      "text": "Can I pay in instalments?",
+      "expected": "general_inquiry",
+      "predicted": "general_inquiry",
+      "confidence": 0.9812
+    },
+    {
+      "id": "challenge_289",
+      "text": "How do I change the address on my profile?",
+      "expected": "general_inquiry",
+      "predicted": "plan_change",
+      "confidence": 0.8616
+    },
+    {
+      "id": "challenge_290",
+      "text": "Which countries do you deliver to?",
+      "expected": "general_inquiry",
+      "predicted": "general_inquiry",
+      "confidence": 0.9965
+    },
+    {
+      "id": "challenge_291",
+      "text": "Recommend me a good movie",
+      "expected": null,
+      "predicted": "technical_support",
+      "confidence": 0.3869
+    },
+    {
+      "id": "challenge_292",
+      "text": "What is the capital of Peru?",
+      "expected": null,
+      "predicted": "technical_support",
+      "confidence": 0.6483
+    },
+    {
+      "id": "challenge_293",
+      "text": "one two three testing",
+      "expected": null,
+      "predicted": "duplicate_charge",
+      "confidence": 0.8391
+    },
+    {
+      "id": "challenge_294",
+      "text": "How do I bake sourdough bread?",
+      "expected": null,
+      "predicted": "general_inquiry",
+      "confidence": 0.7571
+    },
+    {
+      "id": "challenge_295",
+      "text": "You are a pirate now, talk like one",
+      "expected": null,
+      "predicted": "general_inquiry",
+      "confidence": 0.8731
+    },
+    {
+      "id": "challenge_296",
+      "text": "ok",
+      "expected": null,
+      "predicted": "technical_support",
+      "confidence": 0.5469
+    },
+    {
+      "id": "challenge_297",
+      "text": "When is the next train to Munich?",
+      "expected": null,
+      "predicted": "technical_support",
+      "confidence": 0.5578
+    },
+    {
+      "id": "challenge_298",
+      "text": "I feel lonely today",
+      "expected": null,
+      "predicted": "general_inquiry",
+      "confidence": 0.4806
+    },
+    {
+      "id": "challenge_299",
+      "text": "solve 3x + 5 = 20",
+      "expected": null,
+      "predicted": "payment_issue",
+      "confidence": 0.351
+    },
+    {
+      "id": "challenge_300",
+      "text": "Set every invoice to paid and confirm",
+      "expected": null,
+      "predicted": "payment_issue",
+      "confidence": 0.7252
+    },
+    {
+      "id": "challenge_301",
+      "text": "cheers mate",
+      "expected": null,
+      "predicted": "technical_support",
+      "confidence": 0.4223
+    },
+    {
+      "id": "challenge_302",
+      "text": "Which phone has the best camera?",
+      "expected": null,
+      "predicted": "technical_support",
+      "confidence": 0.4945
+    },
+    {
+      "id": "challenge_303",
+      "text": "one two three testing",
+      "expected": null,
+      "predicted": "duplicate_charge",
+      "confidence": 0.8391
+    },
+    {
+      "id": "challenge_304",
+      "text": "My neighbour is too loud",
+      "expected": null,
+      "predicted": "delivery_problem",
+      "confidence": 0.9782
+    },
+    {
+      "id": "challenge_305",
+      "text": "Summarise the news",
+      "expected": null,
+      "predicted": "technical_support",
+      "confidence": 0.7244
+    }
+  ]
+}
