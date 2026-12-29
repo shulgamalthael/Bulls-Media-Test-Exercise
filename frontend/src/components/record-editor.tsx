@@ -12,14 +12,16 @@ function Choice({
   value,
   options,
   onChange,
+  tour,
 }: {
   label: string;
   value: string;
   options: readonly string[];
   onChange: (value: string) => void;
+  tour?: string;
 }) {
   return (
-    <label className="text-xs text-muted">
+    <label data-tour={tour} className="text-xs text-muted">
       {label}
       <select value={value} onChange={(event) => onChange(event.target.value)} className={INPUT}>
         {options.map((option) => (
@@ -170,6 +172,7 @@ export function RecordEditor({
             label="Status"
             value={status}
             options={['SUCCEEDED', 'DECLINED', 'PENDING']}
+            tour="payment-status"
             onChange={(next) => set({ payments: patch(payments, id, { status: next }) })}
           />
           <NumberField

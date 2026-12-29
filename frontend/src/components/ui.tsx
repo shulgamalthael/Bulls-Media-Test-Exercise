@@ -14,13 +14,16 @@ export function Panel({
   title,
   children,
   aside,
+  tour,
 }: {
   title: string;
   children: ReactNode;
   aside?: ReactNode;
+  /** Name by which the tour finds this panel. */
+  tour?: string;
 }) {
   return (
-    <section className="min-w-0 rounded border border-line bg-surface p-5">
+    <section data-tour={tour} className="min-w-0 rounded border border-line bg-surface p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-semibold">{title}</h2>
         {aside}

@@ -17,7 +17,7 @@ export function DecisionPanel({ response }: { response: AgentResponse }) {
   const { decision, safety, status, summary } = response;
   const { label, tone } = actionLabel(decision.action);
   return (
-    <Panel title="Decision" aside={<Badge tone={tone}>{label}</Badge>}>
+    <Panel title="Decision" tour="decision" aside={<Badge tone={tone}>{label}</Badge>}>
       <p className="border-l-4 border-accent pl-4">{summary}</p>
       <SuggestedSteps key={response.executionId} steps={response.suggestedSteps} />
       <p className="mt-3 text-sm text-muted">
@@ -49,7 +49,7 @@ export function EvidencePanels({ response }: { response: AgentResponse }) {
     (claim) => !contradictions.some((contradiction) => contradiction.claim === claim),
   );
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div data-tour="evidence" className="grid gap-4 md:grid-cols-2">
       <Panel title="What the customer claims">
         {claims.length === 0 && contradictions.length === 0 ? (
           <p className="text-sm text-muted">No statement that can be checked.</p>

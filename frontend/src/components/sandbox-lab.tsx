@@ -161,7 +161,7 @@ function Workbench({
           onClose={() => setQuota({ ...quota, seen: true })}
         />
       )}
-      <div className="flex flex-wrap items-end gap-3">
+      <div data-tour="start-from" className="flex flex-wrap items-end gap-3">
         <label className="min-w-0 flex-1 basis-full text-sm font-medium sm:basis-0">
           Start from
           <select
@@ -196,7 +196,7 @@ function Workbench({
         </Panel>
         <div className="space-y-4">
           <Panel title="2. Write as the customer">
-            <label className="block text-sm">
+            <label data-tour="message" className="block text-sm">
               <span className="sr-only">Customer message</span>
               <textarea
                 value={message}
@@ -217,7 +217,12 @@ function Workbench({
                 operator may store it, so do not write anything personal.
               </p>
             )}
-            <Button primary disabled={busy || message.trim() === ''} onClick={() => void run()}>
+            <Button
+              primary
+              data-tour="run-sandbox"
+              disabled={busy || message.trim() === ''}
+              onClick={() => void run()}
+            >
               {busy ? 'Working' : runs.length > 0 ? 'Apply and run again' : 'Run the agent'}
             </Button>
           </Panel>
@@ -244,7 +249,12 @@ function Workbench({
                       are checked once more when you approve. No real money or account is involved.
                     </p>
                     <div className="flex gap-3">
-                      <Button primary disabled={busy} onClick={() => void decide('approve')}>
+                      <Button
+                        primary
+                        data-tour="approve"
+                        disabled={busy}
+                        onClick={() => void decide('approve')}
+                      >
                         Approve
                       </Button>
                       <Button disabled={busy} onClick={() => void decide('reject')}>
@@ -253,7 +263,7 @@ function Workbench({
                     </div>
                   </>
                 ) : (
-                  <p>{approval}</p>
+                  <p data-tour="approval-result">{approval}</p>
                 )}
               </div>
             </Panel>
@@ -269,7 +279,7 @@ function Workbench({
       </div>
 
       {runs.length > 0 && (
-        <Panel title="Compare runs">
+        <Panel title="Compare runs" tour="compare">
           <Table
             caption="Runs in this sandbox"
             head={[

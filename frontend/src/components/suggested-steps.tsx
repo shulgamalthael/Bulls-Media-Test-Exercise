@@ -9,7 +9,7 @@ export function SuggestedSteps({ steps }: { steps: readonly SuggestedStep[] }) {
   const [chosen, setChosen] = useState<SuggestedStep | null>(null);
   if (steps.length === 0) return null;
   return (
-    <div className="mt-4">
+    <div data-tour="next-steps" className="mt-4">
       <p className="text-sm text-muted">What the customer can do next (simulated)</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {steps.map((step) => (

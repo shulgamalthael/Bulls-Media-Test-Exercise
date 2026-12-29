@@ -39,6 +39,7 @@ docker compose up --build --wait
 ```
 
 Open http://localhost:3000. The first start takes a few minutes; it also evaluates the agent once.
+On the first visit, a tutorial shows what to press; **Tutorial** in the menu starts it again.
 
 | Page | What it shows |
 | --- | --- |

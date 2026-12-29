@@ -1,13 +1,21 @@
 import { expect, test as base, type Locator, type Page } from '@playwright/test';
 
 /** Fails a test if the page threw an error, even when the visible result looks right. */
-const test = base.extend<{ noPageErrors: void }>({
+const test = base.extend<{ noPageErrors: void; tourSeen: void }>({
   noPageErrors: [
     async ({ page }, use) => {
       const errors: string[] = [];
       page.on('pageerror', (error) => errors.push(error.message));
       await use();
       expect(errors).toEqual([]);
+    },
+    { auto: true },
+  ],
+  /** The tour opens by itself on the first visit; its own test starts it from the menu. */
+  tourSeen: [
+    async ({ page }, use) => {
+      await page.addInitScript(() => localStorage.setItem('lab.tour.seen', 'yes'));
+      await use();
     },
     { auto: true },
   ],
@@ -183,4 +191,78 @@ test('a sleeping server is explained, and the page continues once it is awake', 
   await expect(page.getByText('Everything is running.')).toBeVisible();
   await expect(page.getByRole('table').first()).toBeVisible();
   await expect(page.getByText('Everything is running.')).toBeHidden();
+});
+
+for (const [device, width, height] of [
+  ['computer', 1280, 800],
+  ['phone', 390, 800],
+] as const) {
+  test(`the tutorial leads through every step on a ${device}`, async ({ page }) => {
+    test.slow();
+    await page.setViewportSize({ width, height });
+    await page.goto('/model');
+    await page.getByRole('button', { name: 'Tutorial' }).click();
+    const card = page.getByRole('dialog');
+    await card.getByRole('button', { name: 'Start the tour' }).click();
+
+    for (let step = 2; step < 28; step++) {
+      await expect(card).toContainText(`Step ${step} of 28`);
+      await expect(card).not.toContainText('not there yet');
+      await expect(card).toBeInViewport({ ratio: 1 });
+      if ((await card.getByRole('heading').textContent()) === 'Change a fact') {
+        await expect(card.getByRole('button', { name: 'Next' })).toBeDisabled();
+        await panel(page, '1. Change the records')
+          .locator('[data-tour="payment-status"] select')
+          .selectOption('SUCCEEDED');
+      }
+      await card.getByRole('button', { name: /^(Next|Do it for me)$/ }).click();
+    }
+    await expect(card).toContainText('That was the tour');
+    await card.getByRole('button', { name: 'Finish' }).click();
+    await expect(card).toBeHidden();
+  });
+}
+
+test('the tutorial lets the visitor press the real button, and nothing else', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Tutorial' }).click();
+  const card = page.getByRole('dialog');
+  await card.getByRole('button', { name: 'Start the tour' }).click();
+  await card.getByRole('button', { name: 'Next' }).click();
+  await expect(card).toContainText('Start with an example');
+
+  const blocked = page.getByRole('link', { name: 'Change the records yourself' });
+  await expect(blocked.click({ timeout: 1_000 })).rejects.toThrow('intercepts pointer events');
+  await page.getByRole('link', { name: 'See it happen' }).click();
+  await expect(card).toContainText('Choose a situation');
+  await expect(page).toHaveURL(/\/demo$/);
+  await page.keyboard.press('Escape');
+  await expect(card).toBeHidden();
+});
+
+base('the tutorial is offered on the first visit only', async ({ page }) => {
+  await page.goto('/');
+  const card = page.getByRole('dialog');
+  await expect(card).toContainText('Welcome!');
+  await card.getByRole('button', { name: 'Not now' }).click();
+  await page.reload();
+  await expect(page.getByText('Fully working')).toBeVisible();
+  await expect(card).toBeHidden();
+});
+
+test('the tutorial waits when a request fails, and continues after another try', async ({
+  page,
+}) => {
+  await page.route('**/api/v1/agent/process/stream', (route) => route.abort(), { times: 1 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Tutorial' }).click();
+  const card = page.getByRole('dialog');
+  await card.getByRole('button', { name: 'Start the tour' }).click();
+  for (let step = 2; step < 8; step++) {
+    await expect(card).toContainText(`Step ${step} of 28`);
+    await card.getByRole('button', { name: /^(Next|Do it for me)$/ }).click();
+  }
+  await expect(card).toContainText('not there yet');
+  await page.getByRole('button', { name: 'Run again' }).click();
+  await expect(card).toContainText('At the top is the reply');
 });

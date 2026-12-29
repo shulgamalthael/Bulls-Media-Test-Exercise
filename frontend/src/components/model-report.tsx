@@ -50,14 +50,14 @@ function TryModel() {
           onChange={(event) => setText(event.target.value)}
           className="min-w-0 flex-1 basis-72 rounded border border-line bg-surface px-3 py-2 text-sm"
         />
-        <Button primary type="submit" disabled={busy || text.trim() === ''}>
+        <Button primary data-tour="classify" type="submit" disabled={busy || text.trim() === ''}>
           Classify
         </Button>
       </form>
       <div aria-live="polite" className="mt-4 text-sm">
         {error && <Failure message={error} />}
         {result && (
-          <>
+          <div data-tour="prediction">
             <p>
               <strong>{readable(result.intent)}</strong>, {formatPercent(result.confidence)}{' '}
               confident.{' '}
@@ -71,7 +71,7 @@ function TryModel() {
                 .map(({ intent, confidence }) => `${readable(intent)} ${formatPercent(confidence)}`)
                 .join(', ')}
             </p>
-          </>
+          </div>
         )}
       </div>
     </Panel>

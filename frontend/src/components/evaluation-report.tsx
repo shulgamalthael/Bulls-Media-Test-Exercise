@@ -88,7 +88,7 @@ function Results({ run }: { run: EvaluationRun }) {
   );
   return (
     <>
-      <Panel title="Results by set">
+      <Panel title="Results by set" tour="results">
         <p className="mb-4 max-w-3xl text-sm text-muted">
           Read the held-out column first: its wordings were not used for tuning. The others were, so
           high scores there prove little. Each set is small, so one case changes a score by several

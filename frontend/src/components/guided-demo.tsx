@@ -27,7 +27,7 @@ function ScenarioPicker({ scenarios }: { scenarios: ScenarioSummary[] }) {
   ];
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end gap-3">
+      <div data-tour="scenarios" className="flex flex-wrap items-end gap-3">
         <label className="min-w-0 flex-1 basis-full text-sm font-medium sm:basis-0">
           Scenario {index + 1} of {scenarios.length}
           <select
@@ -103,13 +103,13 @@ function ScenarioRun({ scenario }: { scenario: Scenario }) {
   return (
     <div className="space-y-4">
       <div className="grid gap-4 md:grid-cols-2">
-        <Panel title="1. The customer writes">
+        <Panel title="1. The customer writes" tour="customer-message">
           <blockquote className="border-l-4 border-line pl-4 break-words">
             {scenario.message}
           </blockquote>
           <p className="mt-4 text-sm text-muted">{scenario.situation}</p>
         </Panel>
-        <Panel title="2. The company has on file">
+        <Panel title="2. The company has on file" tour="records">
           <RecordsView records={scenario.records} />
         </Panel>
       </div>
@@ -119,7 +119,7 @@ function ScenarioRun({ scenario }: { scenario: Scenario }) {
           The agent sees only the message until it looks something up. Watch for this:{' '}
           {scenario.expectedBehaviour}
         </p>
-        <Button primary disabled={running} onClick={() => void run()}>
+        <Button primary data-tour="run-demo" disabled={running} onClick={() => void run()}>
           {running ? 'Running' : response || error ? 'Run again' : 'Run the agent'}
         </Button>
       </Panel>
@@ -133,7 +133,7 @@ function ScenarioRun({ scenario }: { scenario: Scenario }) {
           title={`How it got there: ${steps.length} steps`}
           aside={
             response && (
-              <Link href="/trace" className="text-sm text-accent underline">
+              <Link href="/trace" data-tour="open-trace" className="text-sm text-accent underline">
                 Open in Execution Trace
               </Link>
             )

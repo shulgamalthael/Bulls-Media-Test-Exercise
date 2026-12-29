@@ -74,7 +74,7 @@ export function TraceExplorer() {
         </select>
       </label>
 
-      <Panel title="Summary">
+      <Panel title="Summary" tour="trace-summary">
         <dl className="divide-y divide-line text-sm">
           {facts.map(([name, value]) => (
             <div key={name} className="grid gap-x-4 py-2 sm:grid-cols-[11rem_1fr]">
@@ -85,7 +85,7 @@ export function TraceExplorer() {
         </dl>
       </Panel>
 
-      <Panel title="Tool calls">
+      <Panel title="Tool calls" tour="tool-calls">
         {execution.toolCalls.length === 0 ? (
           <p className="text-sm text-muted">No tool was called.</p>
         ) : (
