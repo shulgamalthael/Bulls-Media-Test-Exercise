@@ -43,7 +43,10 @@ may choose for a new project.
    It asks for no values. If Render starts a first deployment of `abol-api` by itself, that one fails,
    because the database address is still missing.
 2. In the [account settings](https://dashboard.render.com/u/settings?add-api-key), create an API key for
-   the workspace of these services.
+   the workspace of these services. It needs these permissions and no others:
+   - *Web and private services*: Read
+   - *Environment variables and secret files*: Write
+   - *Run deployments*: Run, which includes reading their status
 
 | Service | Build | Start | Health check |
 | --- | --- | --- | --- |
@@ -141,7 +144,8 @@ lists what can be changed there.
   Free models come and go. A replacement must support `structured_outputs`.
 - **Cold starts.** Render stops a service after 15 idle minutes and needs about a minute to wake it.
   The API wakes the ML service when it starts. Until that is ready, the agent answers with reduced
-  capability and says so.
+  capability and says so. The web app shows a notice on every page while a service starts, and then
+  loads what had failed.
 - **Hours.** All free Render services of a workspace share 750 hours a month. Two services that never
   sleep would need about 1,460, so do not keep them awake with a pinger.
 - **Small machines.** A service gets 512 MB of memory and a tenth of a CPU. Under the same limits on a

@@ -159,3 +159,28 @@ test('no page is wider than a phone screen', async ({ page }) => {
     expect(overflow, `/${path}`).toBeLessThanOrEqual(0);
   }
 });
+
+test('a sleeping server is explained, and the page continues once it is awake', async ({
+  page,
+}) => {
+  let phase: 'asleep' | 'no model' | 'awake' = 'asleep';
+  await page.route('**/api/v1/**', async (route) => {
+    if (phase === 'asleep') return route.fulfill({ status: 502, body: '<html>Starting</html>' });
+    if (phase === 'awake' || !route.request().url().endsWith('/health')) return route.continue();
+    const answer = await route.fetch();
+    const body = (await answer.json()) as object;
+    const ml = { status: 'down', modelStatus: null, modelVersion: null };
+    await route.fulfill({ json: { ...body, status: 'degraded', ml } });
+  });
+  await page.goto('/evaluation');
+  await expect(page.getByText('The server is waking up')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Try again' })).toBeHidden();
+
+  phase = 'no model';
+  await expect(page.getByText('our ML model is still starting')).toBeVisible();
+
+  phase = 'awake';
+  await expect(page.getByText('Everything is running.')).toBeVisible();
+  await expect(page.getByRole('table').first()).toBeVisible();
+  await expect(page.getByText('Everything is running.')).toBeHidden();
+});

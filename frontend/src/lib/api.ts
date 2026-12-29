@@ -11,9 +11,12 @@ import type {
   ScenarioSummary,
   Step,
 } from './types';
+import { checkServices } from './wake';
 
 /** Services on free hosting can take this long to wake up. Vercel allows no more than two minutes. */
 const TIMEOUT_MS = 120_000;
+/** After this long, find out whether a service is asleep and tell the visitor. */
+const SLOW_MS = 3_000;
 
 /** An error whose message can be shown to the visitor. */
 export class ApiError extends Error {
@@ -27,6 +30,7 @@ export class ApiError extends Error {
 
 async function request(path: string, body?: object, signal?: AbortSignal): Promise<Response> {
   const timeout = AbortSignal.timeout(TIMEOUT_MS);
+  const slow = setTimeout(() => void checkServices(), SLOW_MS);
   let response: Response;
   try {
     response = await fetch(`/api/v1${path}`, {
@@ -39,7 +43,10 @@ async function request(path: string, body?: object, signal?: AbortSignal): Promi
   } catch (error) {
     if (signal?.aborted) throw error;
     throw new ApiError('The API did not respond. It may still be starting, so try again shortly.');
+  } finally {
+    clearTimeout(slow);
   }
+  if (response.status >= 500) void checkServices();
   if (!response.ok) throw new ApiError(await describeFailure(response), response.status);
   return response;
 }

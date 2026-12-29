@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { fetchHealth, type Health } from '@/lib/health';
+import { onReady } from '@/lib/wake';
 
 type State = { kind: 'loading' } | { kind: 'error' } | { kind: 'loaded'; health: Health };
 
@@ -51,7 +52,7 @@ export function SystemStatus() {
     fetchHealth(signal).then(
       (health) => setState({ kind: 'loaded', health }),
       () => {
-        if (!signal.aborted) setState({ kind: 'error' });
+        if (!signal.aborted || signal.reason?.name === 'TimeoutError') setState({ kind: 'error' });
       },
     );
   }, []);
@@ -62,10 +63,12 @@ export function SystemStatus() {
     return () => controller.abort();
   }, [load]);
 
-  const refresh = () => {
+  const refresh = useCallback(() => {
     setState({ kind: 'loading' });
     load(AbortSignal.timeout(10_000));
-  };
+  }, [load]);
+
+  useEffect(() => onReady(refresh), [refresh]);
 
   return (
     <section aria-labelledby="status-heading" className="rounded border border-line bg-surface p-5">

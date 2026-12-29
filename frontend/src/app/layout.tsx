@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Navigation } from '@/components/navigation';
+import { WakeNotice } from '@/components/wake-notice';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Navigation />
         </header>
         <main className="mx-auto w-full max-w-5xl min-w-0 px-5 py-8 lg:px-10 lg:py-12">
+          <WakeNotice />
           {children}
         </main>
       </body>

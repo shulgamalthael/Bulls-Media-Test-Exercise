@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { ApiError } from './api';
+import { onReady, useWake } from './wake';
 
 type State<T> =
   { kind: 'loading' } | { kind: 'error'; message: string } | { kind: 'loaded'; data: T };
@@ -33,9 +34,17 @@ export function useLoad<T>(load: (signal: AbortSignal) => Promise<T>) {
     return () => controller.abort();
   }, [start]);
 
-  const reload = () => {
+  const reload = useCallback(() => {
     setState({ kind: 'loading' });
     start(new AbortController().signal);
-  };
-  return { state, reload };
+  }, [start]);
+
+  // What failed because a service was asleep loads by itself once it is awake.
+  const failed = state.kind === 'error';
+  useEffect(() => (failed ? onReady(reload) : undefined), [failed, reload]);
+
+  // It is not a failure while the service is starting.
+  const waking = useWake().kind === 'waiting';
+  const shown: State<T> = failed && waking ? { kind: 'loading' } : state;
+  return { state: shown, reload };
 }
