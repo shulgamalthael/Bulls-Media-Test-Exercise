@@ -104,8 +104,9 @@ export default function DocsPage() {
           </li>
           <li>Signing in is simulated by choosing a customer.</li>
           <li>
-            Replies are worded by rules unless an OpenAI key is configured. That adapter was only
-            tested against a local stand-in, never against the real service.
+            The sandbox can use an external language model to read messages and word replies. It
+            never decides. Without one, or when its limit is used up, our own model and fixed rules
+            take over. Its accuracy has not been measured.
           </li>
           <li>The agent understands English only.</li>
           <li>Each visitor can send 30 requests per minute to the agent, model and sandbox.</li>

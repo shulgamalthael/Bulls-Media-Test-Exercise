@@ -272,6 +272,37 @@ const RULES: Record<Intent, (situation: Situation) => Outcome> = {
     });
   },
 
+  subscription_info(situation) {
+    return withSubscription(situation, (subscription) => {
+      if (subscription.status === 'RESTRICTED') {
+        const reason = readable(subscription.restrictionReason ?? 'UNKNOWN_REASON');
+        return outcome(
+          'inform',
+          'SUBSCRIPTION_DETAILS',
+          `You are on the ${subscription.plan} plan, but it is restricted. The recorded reason is: ${reason}. If that looks wrong, tell me and I will check your payments.`,
+        );
+      }
+      if (subscription.accessBlocks.length > 0) return decideAccess(situation);
+      return outcome('inform', 'SUBSCRIPTION_DETAILS', describeSubscription(subscription));
+    });
+  },
+
+  human_request: () =>
+    outcome(
+      'escalate',
+      'HUMAN_REQUESTED',
+      'Of course. I am passing your message to our support team, and a person will take over from here.',
+    ),
+
+  small_talk: ({ message }) =>
+    /\b(?:thanks|thank you|thx|cheers|bye|goodbye)\b/i.test(message)
+      ? outcome('inform', 'SMALL_TALK', 'You are welcome! If you need anything else, just write.')
+      : outcome(
+          'inform',
+          'SMALL_TALK',
+          'Hello! I am an automated assistant. I can check your payments, subscriptions, orders, invoices and refunds. What can I do for you?',
+        ),
+
   plan_change(situation) {
     return withSubscription(situation, (subscription) =>
       situation.evidence.account?.canManageBilling
@@ -492,6 +523,15 @@ const quotaExceeded = (situation: Situation, { id, plan, usage }: SubscriptionVi
     `Your ${plan} plan has used its full quota (${usage.count} of ${usage.quota ?? 0} requests), so further requests are rejected. They will work again when the quota resets at renewal, or if you upgrade your plan.`,
     contradict(situation, 'SERVICE_FAILING', 'The usage quota is used up', id),
   );
+
+function describeSubscription(subscription: SubscriptionView): string {
+  const { plan, autoRenew, renewsAt, usage } = subscription;
+  const date = renewsAt ? ` on ${formatDate(renewsAt)}` : '';
+  const renewal = autoRenew ? `renews automatically${date}` : `will not renew${date}`;
+  const used =
+    usage.quota === null ? '' : ` You have used ${usage.count} of ${usage.quota} requests.`;
+  return `You are on the ${plan} plan. It is active and ${renewal}.${used}`;
+}
 
 function describeOrder({ id, productName, status, deliveredAt }: OrderEvidence): string {
   const when = deliveredAt ? ` on ${formatDate(deliveredAt)}` : '';

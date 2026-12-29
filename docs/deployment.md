@@ -39,7 +39,9 @@ therefore migrates and seeds the database first, and then starts both Render dep
 2. Enter `DATABASE_URL` from step 1. For `ML_SERVICE_URL`, enter the public `https://` address of
    `abol-ml`. If it is not known yet, enter `https://abol-ml.onrender.com` and correct it afterwards.
    Free services cannot receive private traffic, so the public address is needed.
-3. Copy the deploy hook of each service from its settings page.
+3. For `OPENAI_API_KEY`, enter a key from [OpenRouter](https://openrouter.ai/settings/keys), or nothing
+   to run without a language model. Enter it only in Render, never in the repository or in Vercel.
+4. Copy the deploy hook of each service from its settings page.
 
 | Service | Build | Start | Health check |
 | --- | --- | --- | --- |
@@ -104,9 +106,11 @@ cross-origin access; leave `CORS_ORIGINS` empty unless another site must call it
 | API | `TRUSTED_PROXIES` | 0 | Proxies whose `X-Forwarded-For` entries are believed |
 | API | `RATE_LIMIT_PER_MINUTE` | 30 | Agent, model and sandbox requests per visitor; all visitors together get five times this |
 | API | `CORS_ORIGINS` | none | Exact origins that may call the API directly, comma-separated |
-| API | `AI_PROVIDER` | `mock` | `mock` or `openai` |
+| API | `AI_PROVIDER` | `mock` | `openai` lets a language model read and answer sandbox messages |
 | API | `OPENAI_API_KEY`, `OPENAI_MODEL` | none | Needed for `openai`; otherwise the mock is used. The key is **secret.** |
-| API | `OPENAI_BASE_URL` | `https://api.openai.com/v1` | For compatible services |
+| API | `OPENAI_BASE_URL` | `https://api.openai.com/v1` | OpenRouter: `https://openrouter.ai/api/v1`, Gemini: `https://generativelanguage.googleapis.com/v1beta/openai` |
+| API | `OPENAI_REASONING_EFFORT` | none set | `none` to `high`, for models that accept it. Without it, answers can exceed the time limit |
+| API | `OPENAI_PLANS_LOOKUPS` | `false` | `true` also asks the model for lookups, at two or more extra requests per message |
 | API | `LOG_LEVEL` | `info` | |
 | API, ML | `PORT` | 4000, 8000 | Set by Render |
 | Web app | `BACKEND_URL` | `http://localhost:4000` | Read at build time only; never sent to the browser |
@@ -116,6 +120,18 @@ lists what can be changed there.
 
 ## What free hosting means
 
+- **Language model.** Both options below were tried with real requests in December 2026. One sandbox
+  message costs two requests, all visitors share the limits, and beyond them our own model answers.
+
+  | | OpenRouter (preset in `render.yaml`) | Gemini free tier (preset in `.env.example`) |
+  | --- | --- | --- |
+  | Model | `nvidia/nemotron-3.5-super-vl:free` | `gemini-3.5-flash-lite` |
+  | `OPENAI_REASONING_EFFORT` | `none` | `minimal` |
+  | Limits | [20 a minute, 50 a day](https://openrouter.ai/docs/api-reference/limits) | 15 a minute; the daily limit is shown in [AI Studio](https://aistudio.google.com/rate-limit) |
+  | Public website | No rule against it found | [Not allowed](https://aistudio.google.com/docs/terms) for visitors from the EEA, Switzerland or the UK |
+  | Messages | The model's operator may store them | Used to improve Google's products and may be read by people |
+
+  Free models come and go. A replacement must support `structured_outputs`.
 - **Cold starts.** Render stops a service after 15 idle minutes and needs about a minute to wake it.
   The API wakes the ML service when it starts. Until that is ready, the agent answers with reduced
   capability and says so.

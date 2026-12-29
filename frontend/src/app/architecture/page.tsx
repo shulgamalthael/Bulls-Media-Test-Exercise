@@ -33,8 +33,8 @@ const LAYERS = [
 const ROLES = [
   ['ML model (Python, scikit-learn)', 'Suggests what the message is about', 'Justify an action'],
   [
-    'AI provider (rules by default, OpenAI optional)',
-    'Suggests lookups, words the reply',
+    'Language model (optional, sandbox only)',
+    'Says what the message is about, words the reply',
     'Decide, add facts or start an action',
   ],
   ['Decision rules (code)', 'Decide from verified records', 'Trust the message or the model'],
@@ -47,8 +47,8 @@ const FAILURES = [
     'Statements that can be recognised by rules are still checked. Otherwise the agent asks.',
   ],
   [
-    'The AI provider fails or answers badly',
-    'Rules complete the plan and the approved text is sent. The decision stays the same.',
+    'The language model fails or its limit is used up',
+    'Our own model reads the message, and the approved text is sent. Rules decide either way.',
   ],
   ['A lookup keeps failing', 'The case goes to a person. The agent does not guess.'],
   ['The time limit is reached', 'The run stops and goes to a person.'],
@@ -86,8 +86,8 @@ export default function ArchitecturePage() {
           ))}
         </ol>
         <p className="mt-6 text-sm text-muted">
-          The agent also calls the ML service, and an AI provider if one is configured. Neither can
-          reach the database.
+          The agent also calls the ML service, and a language model if one is configured. Neither
+          can reach the database.
         </p>
       </Panel>
 

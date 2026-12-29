@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
-import { retry, TransientError } from '../../common/async/retry';
+import { AttemptsFailedError, retry, TransientError } from '../../common/async/retry';
 import { MlClient } from '../../common/ml/ml-client';
 import type { IntentPrediction } from '../../common/ml/ml-client';
 import { sanitize } from '../audit/lib/sanitize';
@@ -13,24 +13,27 @@ import { decide, leadingFinding } from './lib/decide';
 import { deriveFacts } from './lib/derive-facts';
 import { extractClaims } from './lib/extract-claims';
 import { extractEntities } from './lib/extract-entities';
-import { resolveIssues } from './lib/resolve-issues';
+import { resolveIssues, resolveTopics } from './lib/resolve-issues';
 import { reviewResponse } from './lib/review-response';
 import { asksAboutEmail, screenMessage } from './lib/screen-message';
+import { suggestSteps } from './lib/suggest-steps';
 import { splitMessage } from './lib/split-message';
 import { AGENT_LIMITS } from './limits';
 import { Planner } from './planner';
-import { AiProvider } from './providers/ai-provider';
+import { AiProvider, QuotaExhaustedError } from './providers/ai-provider';
 import { MockAiProvider } from './providers/mock-ai-provider';
 import { ToolExecutor } from './tools/tool-executor';
 import type { ExecutionContext } from './tools/tool-executor';
 import { isIntent } from './types';
-import type { Entities, Finding, ToolCall } from './types';
+import type { Entities, Finding, Intent, ToolCall } from './types';
 
 export interface AgentRequest {
   message: string;
   customerId: string;
   workspaceId: string;
   requestId: string;
+  /** Set where visitors write their own messages. Prepared ones are left to the ML model and rules. */
+  useLanguageModel?: boolean;
 }
 
 @Injectable()
@@ -46,6 +49,16 @@ export class Orchestrator {
     private readonly provider: AiProvider,
     private readonly deterministicProvider: MockAiProvider,
   ) {}
+
+  /** The configured language model, or null if there is none. */
+  get languageModel(): string | null {
+    return this.provider === this.deterministicProvider ? null : this.provider.name;
+  }
+
+  /** When the language model returns, or null if its quota is not known to be used up. */
+  get quotaResetsAt(): Date | null {
+    return this.provider.quotaPausedUntil();
+  }
 
   /** Runs the agent without streaming. */
   async process(request: AgentRequest, signal?: AbortSignal): Promise<AgentResponseDto> {
@@ -64,7 +77,10 @@ export class Orchestrator {
     request: AgentRequest,
     clientSignal?: AbortSignal,
   ): AsyncGenerator<StepDto, AgentResponseDto> {
-    const state = new ExecutionState(request.message);
+    const state = new ExecutionState(
+      request.message,
+      request.useLanguageModel ? this.provider : this.deterministicProvider,
+    );
     const timeout = AbortSignal.timeout(AGENT_LIMITS.executionTimeoutMs);
     const signal = clientSignal ? AbortSignal.any([timeout, clientSignal]) : timeout;
     let findings: Finding[];
@@ -128,6 +144,10 @@ export class Orchestrator {
     }
     for (const event of events) state.safetyEvents.add(event);
     yield state.step('message_screened', { events }, started, events.length > 0 ? 'warning' : 'ok');
+    // Suspicious messages never reach a language model.
+    if (state.safetyEvents.has('PROMPT_INJECTION_SUSPECTED')) {
+      state.provider = this.deterministicProvider;
+    }
     if (state.safetyEvents.has('OTHER_CUSTOMER_DATA_REQUESTED')) return [privacyRefusal()];
 
     yield await this.classify(state, requestId, signal);
@@ -163,12 +183,34 @@ export class Orchestrator {
     return findings;
   }
 
+  /** Finds out what the message is about: with the language model if there is one, else the ML model. */
   private async classify(
     state: ExecutionState,
     requestId: string,
     signal: AbortSignal,
   ): Promise<StepDto> {
     const started = state.elapsed();
+    let languageModelError: string | undefined;
+    try {
+      const topics = await this.askForTopics(state, signal);
+      if (topics !== null) {
+        const { message, claims, entities } = state.situation;
+        const issues = resolveTopics({ message, intents: topics, claims, entities });
+        state.classification = {
+          intent: topics[0] ?? 'off_topic',
+          confidence: null,
+          lowConfidence: false,
+          modelVersion: state.provider.name,
+          segments: [],
+        };
+        state.situation = { ...state.situation, issues };
+        const detail = { classification: state.classification, issues };
+        return state.step('request_classified', detail, started);
+      }
+    } catch (error) {
+      if (signal.aborted) throw error;
+      languageModelError = this.recordProviderFailure(state, error);
+    }
     const { message, claims, entities } = state.situation;
     const predict = async (text: string): Promise<IntentPrediction> =>
       (
@@ -205,9 +247,13 @@ export class Orchestrator {
       };
       return state.step(
         'request_classified',
-        { classification: state.classification, issues: state.situation.issues },
+        {
+          classification: state.classification,
+          issues: state.situation.issues,
+          ...(languageModelError !== undefined && { languageModelError }),
+        },
         started,
-        whole.lowConfidence ? 'warning' : 'ok',
+        whole.lowConfidence || languageModelError !== undefined ? 'warning' : 'ok',
       );
     } catch (error) {
       if (signal.aborted) throw error;
@@ -225,14 +271,39 @@ export class Orchestrator {
     }
   }
 
+  private async askForTopics(state: ExecutionState, signal: AbortSignal): Promise<Intent[] | null> {
+    const { provider, situation } = state;
+    const { value } = await retry(
+      (attemptSignal) => provider.understand(situation.message, attemptSignal),
+      {
+        attempts: AGENT_LIMITS.providerAttempts,
+        timeoutMs: AGENT_LIMITS.providerTimeoutMs,
+        signal,
+      },
+    );
+    if (value === null) return null;
+    if (!Array.isArray(value)) throw new Error('The provider returned no list of topics');
+    return value.filter((topic): topic is Intent => typeof topic === 'string' && isIntent(topic));
+  }
+
+  /** Once the quota is used up, the rules finish the execution. Returns the reason for the trace. */
+  private recordProviderFailure(state: ExecutionState, error: unknown): string {
+    state.degraded = true;
+    const cause = error instanceof AttemptsFailedError ? error.cause : error;
+    if (!(cause instanceof QuotaExhaustedError)) return 'The AI provider failed';
+    state.quotaResetsAt = cause.resetsAt;
+    state.provider = this.deterministicProvider;
+    return cause.message;
+  }
+
   private async *gatherEvidence(
     state: ExecutionState,
     context: ExecutionContext,
   ): AsyncGenerator<StepDto, void> {
     for (let round = 1; ; round++) {
       const started = state.elapsed();
-      const provider = this.providerFor(state);
-      const { calls, ignoredCalls, providerError } = await this.planner.plan(
+      const { provider } = state;
+      const { calls, ignoredCalls, usedProvider, providerError } = await this.planner.plan(
         state.situation,
         provider,
         context.signal,
@@ -241,7 +312,13 @@ export class Orchestrator {
       if (ignoredCalls.length > 0) state.safetyEvents.add('TOOL_CALL_REJECTED');
       yield state.step(
         'plan_created',
-        { round, provider: provider.name, calls, ignoredCalls, providerError },
+        {
+          round,
+          provider: usedProvider ? provider.name : 'rules',
+          calls,
+          ignoredCalls,
+          providerError,
+        },
         started,
         providerError === null ? 'ok' : 'error',
       );
@@ -290,7 +367,7 @@ export class Orchestrator {
     signal: AbortSignal,
   ): AsyncGenerator<StepDto, string> {
     const started = state.elapsed();
-    const provider = this.providerFor(state);
+    const { provider } = state;
     const approved = await this.deterministicProvider.writeResponse(message, findings);
     let response = approved;
     let rejection: string | null = null;
@@ -309,8 +386,7 @@ export class Orchestrator {
         else state.safetyEvents.add('RESPONSE_REJECTED');
       } catch (error) {
         if (signal.aborted) throw error;
-        state.degraded = true;
-        rejection = 'The AI provider failed';
+        rejection = this.recordProviderFailure(state, error);
       }
     }
     yield state.step(
@@ -320,13 +396,6 @@ export class Orchestrator {
       rejection === null ? 'ok' : 'warning',
     );
     return response;
-  }
-
-  /** Suspicious messages never reach a language model. */
-  private providerFor(state: ExecutionState): AiProvider {
-    return state.safetyEvents.has('PROMPT_INJECTION_SUSPECTED')
-      ? this.deterministicProvider
-      : this.provider;
   }
 
   private buildResponse(
@@ -343,7 +412,8 @@ export class Orchestrator {
       requestId,
       executionId: `exec_${randomUUID()}`,
       status: failed ? 'failed' : state.degraded ? 'degraded' : 'completed',
-      provider: this.provider.name,
+      provider: state.provider.name,
+      quotaResetsAt: state.quotaResetsAt,
       classification: state.classification,
       issues,
       claims,
@@ -371,6 +441,7 @@ export class Orchestrator {
         events: [...state.safetyEvents],
       },
       summary,
+      suggestedSteps: suggestSteps(findings),
     };
   }
 }

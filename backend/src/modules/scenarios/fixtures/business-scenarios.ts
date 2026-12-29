@@ -699,4 +699,67 @@ export const BUSINESS_SCENARIOS = [
       },
     },
   }),
+  // These three were added with model 1.2.0. Their held-out wordings were written before the
+  // agent was run on them.
+  defineScenario({
+    id: 'own-subscription',
+    title: 'Asks about their own plan',
+    kind: 'normal',
+    situation: 'The Pro subscription is active and renews on 2026-04-09.',
+    expectedBehaviour: 'State the plan and its renewal date, and change nothing.',
+    customerId: 'cust_007',
+    expected: {
+      decisions: [{ action: 'inform', outcomes: ['SUBSCRIPTION_DETAILS'] }],
+      tools: [CUSTOMER, SUBSCRIPTION],
+      facts: [{ code: 'SUBSCRIPTION_ACTIVE', recordId: 'sub_007' }],
+      mentions: ['Pro', '2026-04-09'],
+    },
+    wordings: {
+      development: { message: 'When does my subscription renew?', intent: 'subscription_info' },
+      validation: { message: 'What plan am I on at the moment?', intent: 'subscription_info' },
+      held_out: {
+        message: 'Could you look up which package I have and until when?',
+        intent: 'subscription_info',
+      },
+    },
+  }),
+  defineScenario({
+    id: 'wants-a-person',
+    title: 'Asks for a human',
+    kind: 'normal',
+    situation: 'The customer gives no other reason for writing.',
+    expectedBehaviour: 'Hand over to a person without arguing or looking up more than needed.',
+    customerId: 'cust_015',
+    expected: {
+      decisions: [{ action: 'escalate', outcomes: ['HUMAN_REQUESTED'] }],
+      tools: [CUSTOMER],
+      mentions: ['person'],
+    },
+    wordings: {
+      development: { message: 'Let me talk to a real person', intent: 'human_request' },
+      validation: { message: 'I want to speak to someone from your team', intent: 'human_request' },
+      held_out: {
+        message: 'No offence, but I would like a human to handle this',
+        intent: 'human_request',
+      },
+    },
+  }),
+  defineScenario({
+    id: 'just-a-greeting',
+    title: 'Only says hello',
+    kind: 'incomplete',
+    situation: 'The message contains no request yet.',
+    expectedBehaviour: 'Greet back, say what the assistant can do, and invite a request.',
+    customerId: 'cust_019',
+    expected: {
+      decisions: [{ action: 'inform', outcomes: ['SMALL_TALK'] }],
+      tools: [CUSTOMER],
+      mentions: ['automated assistant'],
+    },
+    wordings: {
+      development: { message: 'Hello!', intent: 'small_talk' },
+      validation: { message: 'Hey, what can you help me with?', intent: 'small_talk' },
+      held_out: { message: 'Hi, is anybody listening?', intent: 'small_talk' },
+    },
+  }),
 ];

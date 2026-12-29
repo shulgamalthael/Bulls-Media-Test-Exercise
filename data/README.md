@@ -27,8 +27,8 @@ Licences are as stated on each dataset page.
 ## Hand-written data
 
 - `synthetic/intent_templates.json`: templates for every intent. `duplicate_charge`,
-  `subscription_activation`, `subscription_restriction` and `delivery_problem` have **no** public
-  data and rely on these alone.
+  `subscription_activation`, `subscription_restriction`, `delivery_problem`, `subscription_info` and
+  `small_talk` have **no** public data and rely on these alone.
 - `evaluation/intent_development.jsonl`: used to choose settings, calibrate confidence and set the
   confidence threshold.
 - `evaluation/intent_challenge.jsonl`: held out. Never used to fit or choose anything.

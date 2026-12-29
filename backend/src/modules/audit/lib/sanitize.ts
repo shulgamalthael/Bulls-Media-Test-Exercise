@@ -29,8 +29,11 @@ export function sanitize(value: unknown, depth = 0): Json {
   );
 }
 
+export const maskPrivateData = (text: string): string =>
+  text.replace(EMAIL, '$1***@$2').replace(CARD_NUMBER, '[card number]');
+
 export function sanitizeText(text: string): string {
   // Masked before truncation, so that a cut cannot leave part of an address unmasked.
-  const masked = text.replace(EMAIL, '$1***@$2').replace(CARD_NUMBER, '[card number]');
+  const masked = maskPrivateData(text);
   return masked.length > MAX_STRING ? `${masked.slice(0, MAX_STRING)}…` : masked;
 }

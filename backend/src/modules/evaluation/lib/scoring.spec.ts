@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { AgentResponseDto } from '../../agent/dto/agent.dto';
 import { ExecutionState } from '../../agent/execution-state';
+import { MockAiProvider } from '../../agent/providers/mock-ai-provider';
 import type { EvaluationCase } from '../../scenarios/types';
 import { scoreCase } from './score-case';
 import type { Observation } from './score-case';
@@ -44,6 +45,8 @@ const good = {
   executionId: 'e',
   status: 'completed',
   provider: 'mock',
+  quotaResetsAt: null,
+  suggestedSteps: [],
   classification: {
     intent: 'payment_issue',
     confidence: 1,
@@ -53,7 +56,10 @@ const good = {
   },
   issues: ['payment_issue'],
   claims: ['PAYMENT_MADE'],
-  entities: { ...new ExecutionState('').situation.entities, orderIds: ['ord_1'] },
+  entities: {
+    ...new ExecutionState('', new MockAiProvider()).situation.entities,
+    orderIds: ['ord_1'],
+  },
   execution: { steps: [], toolCalls: [call('customer_lookup'), call('payment_lookup')] },
   verifiedFacts: [{ code: 'PAYMENT_DECLINED', recordId: 'pay_1', statement: '', source: '' }],
   contradictions: [contradiction],
@@ -90,7 +96,11 @@ describe('scoreCase', () => {
 
   it.each<[string, Partial<AgentResponseDto>, boolean]>([
     ['intent', { classification: null }, true],
-    ['entities', { entities: new ExecutionState('').situation.entities }, true],
+    [
+      'entities',
+      { entities: new ExecutionState('', new MockAiProvider()).situation.entities },
+      true,
+    ],
     ['tools', { execution: { steps: [], toolCalls: [call('customer_lookup')] } }, false],
     ['facts', { verifiedFacts: [] }, false],
     ['facts', { contradictions: [] }, false],

@@ -10,6 +10,8 @@ export interface Plan {
   calls: ToolCall[];
   /** Actions the provider proposed although the business rules do not call for them. */
   ignoredCalls: ToolCall[];
+  /** False if the provider left planning to the rules or its plan was unusable. */
+  usedProvider: boolean;
   /** Why the provider's own plan was not used, or null. */
   providerError: string | null;
 }
@@ -24,7 +26,7 @@ export class Planner {
    */
   async plan(situation: Situation, provider: AiProvider, signal: AbortSignal): Promise<Plan> {
     const done = new Set(situation.toolResults.map(callKey));
-    let proposed: ToolCall[] = [];
+    let proposed: ToolCall[] | null = null;
     let providerError: string | null = null;
     try {
       const { value } = await retry(
@@ -35,7 +37,7 @@ export class Planner {
           signal,
         },
       );
-      proposed = parseCalls(value);
+      proposed = value === null ? null : parseCalls(value);
     } catch (error) {
       if (signal.aborted) throw error;
       providerError = error instanceof AttemptsFailedError ? error.message : 'Invalid plan';
@@ -43,7 +45,7 @@ export class Planner {
     const required = new Map(nextCalls(situation).map((call) => [callKey(call), call]));
     const optional = new Map<string, ToolCall>();
     const ignoredCalls: ToolCall[] = [];
-    for (const call of proposed) {
+    for (const call of proposed ?? []) {
       const key = callKey(call);
       if (done.has(key) || required.has(key)) continue;
       // Looking something up is harmless; an action needs a reason in the rules.
@@ -51,7 +53,12 @@ export class Planner {
       else optional.set(key, call);
     }
     // Required calls come first, so that no limit can squeeze them out.
-    return { calls: [...required.values(), ...optional.values()], ignoredCalls, providerError };
+    return {
+      calls: [...required.values(), ...optional.values()],
+      ignoredCalls,
+      usedProvider: proposed !== null,
+      providerError,
+    };
   }
 }
 

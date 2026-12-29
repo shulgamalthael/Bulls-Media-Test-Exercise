@@ -38,6 +38,13 @@ describe('resolveIssues', () => {
     ).toEqual(['refund_status']);
   });
 
+  it('treats a greeting as a request only when there is no other', () => {
+    expect(resolve('Hello', { intents: ['small_talk'] })).toEqual(['small_talk']);
+    expect(
+      resolve('Hi, I was billed twice', { intents: ['small_talk', 'duplicate_charge'] }),
+    ).toEqual(['duplicate_charge']);
+  });
+
   it('recognises a request for money back, but not for a plan', () => {
     expect(resolve('please send me my 45 dollars back')).toEqual(['refund_request']);
     expect(resolve('I want my Premium plan back')).toEqual([]);

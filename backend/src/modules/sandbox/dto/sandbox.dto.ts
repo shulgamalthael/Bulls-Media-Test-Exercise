@@ -194,6 +194,20 @@ export class SandboxDto {
   @ApiProperty({ description: 'The date the business rules treat as today' })
   today!: Date;
 
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description: 'The external language model that reads the messages, if one is configured',
+  })
+  languageModel!: string | null;
+
+  @ApiProperty({
+    type: Date,
+    nullable: true,
+    description: 'Set while the quota of the language model is used up and our own model answers',
+  })
+  quotaResetsAt!: Date | null;
+
   @ApiProperty({ type: BusinessRecordsDto })
   records!: BusinessRecordsDto;
 }

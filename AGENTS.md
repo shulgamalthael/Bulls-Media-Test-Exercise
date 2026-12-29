@@ -41,7 +41,7 @@ npm run setup      # install dependencies
 npm run up         # build and start everything
 npm run check      # all lint, type, unit, API and build checks; run before every commit
 npm run e2e        # browser tests of the running stack
-npm run evaluate   # 80 cases through the running agent; run after changing its behaviour
+npm run evaluate   # 89 cases through the running agent; run after changing its behaviour
 ```
 
 One test file: `npx vitest run --project unit src/path/file.spec.ts` in `backend/`. API tests
@@ -50,7 +50,8 @@ One test file: `npx vitest run --project unit src/path/file.spec.ts` in `backend
 ## Rules that must not be broken
 
 1. **Decisions are made in code**, in `agent/lib/decide.ts`, from verified records. Neither the ML model
-   nor the AI provider decides, adds facts or starts an action.
+   nor the AI provider decides, adds facts or starts an action. The language model is used only for
+   messages visitors write themselves (the sandbox), and the ML model replaces it when it fails.
 2. **The AI provider never gets access** to the database, SQL, files, a shell or tools outside
    `ToolRegistry`.
 3. **Every tool call goes through `ToolExecutor`**, which validates, limits, audits and, for HIGH risk,

@@ -41,7 +41,9 @@ export function TraceExplorer() {
     [
       'Model prediction',
       classification
-        ? `${readable(classification.intent)}, ${formatPercent(classification.confidence)} confident${classification.lowConfidence ? ' (too low to act on)' : ''}, version ${classification.modelVersion}`
+        ? classification.confidence === null
+          ? `${readable(classification.intent)}, by the language model ${classification.modelVersion}`
+          : `${readable(classification.intent)}, ${formatPercent(classification.confidence)} confident${classification.lowConfidence ? ' (too low to act on)' : ''}, version ${classification.modelVersion}`
         : 'Not used',
     ],
     ['Handled as', response.issues.map(readable).join(', ') || 'Unclear request'],

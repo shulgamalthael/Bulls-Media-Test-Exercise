@@ -10,6 +10,7 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 
 from src.inference.model import load_model, model_dir
 from src.paths import CHALLENGE_PATH, DATASET_PATH, DEVELOPMENT_PATH, OUT_OF_SCOPE_PATH
+from src.taxonomy import OFF_TOPIC
 
 
 def score(
@@ -17,7 +18,9 @@ def score(
 ) -> dict[str, Any]:
     predicted = classes[probabilities.argmax(axis=1)]
     accepted = probabilities.max(axis=1) >= threshold
-    report = classification_report(actual, predicted, output_dict=True, zero_division=0)
+    report = classification_report(
+        actual, predicted, labels=sorted(actual.unique()), output_dict=True, zero_division=0
+    )
     macro = report["macro avg"]
     return {
         "samples": len(actual),
@@ -89,7 +92,8 @@ def main() -> None:
     ]
 
     def rejection_rate(values: np.ndarray) -> float:
-        return round(float((values.max(axis=1) < threshold).mean()), 4)
+        rejected = (values.max(axis=1) < threshold) | (classes[values.argmax(axis=1)] == OFF_TOPIC)
+        return round(float(rejected.mean()), 4)
 
     unseen = pd.read_json(OUT_OF_SCOPE_PATH, lines=True)
     metrics = {
@@ -100,7 +104,10 @@ def main() -> None:
         "confidence_threshold": threshold,
         "splits": splits,
         "out_of_scope": {
-            "description": "Share of messages outside the taxonomy that fall below the threshold.",
+            "description": (
+                "Share of messages on topics absent from training that are recognised as "
+                "off-topic or fall below the threshold."
+            ),
             "dataset_samples": len(unseen),
             "dataset_rejection_rate": rejection_rate(model.probabilities(unseen["text"].tolist())),
             "challenge_samples": int((~in_scope).sum()),

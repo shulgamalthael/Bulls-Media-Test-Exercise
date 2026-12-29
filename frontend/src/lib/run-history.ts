@@ -11,7 +11,8 @@ export interface RecordedRun {
   response: AgentResponse;
 }
 
-const KEY = 'lab.runs';
+/** The number changes with the shape of the stored responses. */
+const KEY = 'lab.runs.2';
 const MAX_RUNS = 10;
 const NONE: RecordedRun[] = [];
 

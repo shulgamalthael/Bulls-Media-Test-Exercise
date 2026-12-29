@@ -1,6 +1,7 @@
 import { plainToInstance, Transform } from 'class-transformer';
 import {
   IsArray,
+  IsBoolean,
   IsIn,
   IsInt,
   IsNotEmpty,
@@ -17,11 +18,16 @@ const LOG_LEVELS = ['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'
 
 const AI_PROVIDERS = ['mock', 'openai'] as const;
 
+const REASONING_EFFORTS = ['none', 'minimal', 'low', 'medium', 'high'] as const;
+
 const emptyToUndefined = ({ value }: { value: unknown }): unknown =>
   value === '' ? undefined : value;
 
 const toNumber = ({ value }: { value: unknown }): unknown =>
   typeof value === 'string' ? Number(value) : value;
+
+const toBoolean = ({ value }: { value: unknown }): unknown =>
+  value === 'true' ? true : value === 'false' ? false : value;
 
 const toList = ({ value }: { value: unknown }): unknown =>
   typeof value === 'string'
@@ -100,6 +106,17 @@ export class Env {
 
   @IsUrl({ require_tld: false, require_protocol: true })
   OPENAI_BASE_URL: string = 'https://api.openai.com/v1';
+
+  /** How long a reasoning model may think. Unset: the model's default. Not every model accepts it. */
+  @Transform(emptyToUndefined)
+  @IsOptional()
+  @IsIn(REASONING_EFFORTS)
+  OPENAI_REASONING_EFFORT?: (typeof REASONING_EFFORTS)[number];
+
+  /** Costs two or more extra requests per message. The rules find every required lookup anyway. */
+  @Transform(toBoolean)
+  @IsBoolean()
+  OPENAI_PLANS_LOOKUPS: boolean = false;
 }
 
 /** Reports which variables are invalid without echoing their values, which may be secrets. */

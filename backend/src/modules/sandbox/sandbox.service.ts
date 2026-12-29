@@ -45,6 +45,8 @@ export class SandboxService {
       sandboxId,
       expiresAt,
       today: DEMO_AS_OF,
+      languageModel: this.orchestrator.languageModel,
+      quotaResetsAt: this.orchestrator.quotaResetsAt,
       records: await this.records.get({ workspaceId: sandboxId, customerId }),
     };
   }
@@ -56,7 +58,12 @@ export class SandboxService {
     await this.assertOpen(sandboxId);
     const scope = { workspaceId: sandboxId, customerId };
     if (changes) await this.editor.apply(scope, changes, DEMO_AS_OF);
-    const response = await this.orchestrator.process({ ...scope, message, requestId });
+    const response = await this.orchestrator.process({
+      ...scope,
+      message,
+      requestId,
+      useLanguageModel: true,
+    });
     return { response, records: await this.records.get(scope) };
   }
 

@@ -22,6 +22,10 @@ const REQUIRED_WORDS: Partial<Record<Intent, RegExp>> = {
     /\?|\b(?:what|how|which|when|where|who|do you|can i|is there|tell me|explain)\b/i,
   duplicate_charge:
     /^(?=[^]*(?:charg|bill|pa(?:y|id)|fee|money|debit|deduct|withdraw|took|taken|collect|card|statement|bank|account|order|purchase|transaction|amount|[$€£]|\d))[^]*(?:twice|\btwo\b|\b2x?\b|double|duplicate|second|again|repeat|same|once)/i,
+  subscription_info:
+    /subscri|\bplans?\b|premium|\bpro\b|\bbasic\b|business|renew|\btier\b|package|member|bill|charge|\bpay|expir|quota|usage|allowance|limit|requests?\b|calls?\b|account/i,
+  human_request:
+    /human|person|people|someone|somebody|anyone|agent|representative|manager|supervisor|operator|staff|team|employee|colleague|specialist|advis[eo]r|support|service|\b(?:speak|talk|call|ring|phone|contact)\b|robot|\bbots?\b/i,
   // Off-topic messages tend to end up here, and would be passed to engineers for nothing.
   technical_support:
     /\b(?:apps?|api|sdk|(?:web)?site|pages?|servers?|service|software|system|features?|errors?|exception|crash\w*|bugs?|fail\w*|fr[eo]ez\w*|frozen|stuck|slow|down|blank|broken|unreachable|load\w*|sync\w*|updates?|upload\w*|download\w*|exports?|imports?|reports?|buttons?|click\w*|dashboard|charts?|search|screens?|notifications?|webhooks?|endpoints?|integrat\w*|connect\w*|requests?|calls?|data|install\w*|browser|phone|mobile|video|print\w*|pdf|time[sd]? ?out|(?:not|n't|stopped|stops) work\w*|signal|network|internet|coverage|problems?|issues?|trouble)\b/i,
@@ -42,6 +46,20 @@ export interface Understanding {
   entities: Pick<Entities, 'orderIds' | 'paymentIds'>;
 }
 
+/**
+ * A language model reads the whole message, so its topics need no further evidence, except that
+ * a refund, which can lead to a payout, must have been mentioned. Without a topic, only what the
+ * message says explicitly counts.
+ */
+export function resolveTopics(understanding: Understanding): Intent[] {
+  const { message, intents } = understanding;
+  const issues = new Set(
+    intents.filter((intent) => intent !== 'refund_request' || REFUND_WORDS.test(message)),
+  );
+  if (issues.size > 1) issues.delete('small_talk');
+  return issues.size > 0 ? [...issues] : resolveIssues({ ...understanding, intents: [] });
+}
+
 /** Combines the model's intents with what the message says explicitly. */
 export function resolveIssues({ message, intents, claims, entities }: Understanding): Intent[] {
   const issues = new Set(intents.filter((intent) => REQUIRED_WORDS[intent]?.test(message) ?? true));
@@ -54,6 +72,8 @@ export function resolveIssues({ message, intents, claims, entities }: Understand
     issues.add('refund_request');
   }
   if (ASKS_WHERE.test(message)) issues.add('order_status');
+  // A polite word is not a request of its own.
+  if (issues.size > 1) issues.delete('small_talk');
   // Weaker signals count only when nothing else explains the message.
   if (issues.size === 0 && entities.orderIds.length > 0) issues.add('order_status');
   if (issues.size === 0 && (entities.paymentIds.length > 0 || claims.includes('PAYMENT_MADE'))) {

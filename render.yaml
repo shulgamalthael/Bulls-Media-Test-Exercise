@@ -19,7 +19,7 @@ services:
     healthCheckPath: /api/v1/health/live
     autoDeployTrigger: "off"
     envVars:
-      # Render asks for these two when the Blueprint is created.
+      # Render asks for these two, and for OPENAI_API_KEY, when the Blueprint is created.
       - key: DATABASE_URL
         sync: false
       - key: ML_SERVICE_URL
@@ -30,5 +30,15 @@ services:
       # Check this value after the first deployment; see docs/deployment.md.
       - key: TRUSTED_PROXIES
         value: 2
+      # The sandbox's language model on OpenRouter's free plan. Gemini's free tier must not be offered to
+      # visitors from the EEA, Switzerland or the UK; see docs/deployment.md. Without a key, our own model does the work.
       - key: AI_PROVIDER
-        value: mock
+        value: openai
+      - key: OPENAI_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: OPENAI_MODEL
+        value: nvidia/nemotron-3.5-super-vl:free
+      - key: OPENAI_REASONING_EFFORT
+        value: none
+      - key: OPENAI_API_KEY
+        sync: false

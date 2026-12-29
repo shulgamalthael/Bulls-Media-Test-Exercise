@@ -55,14 +55,22 @@ export interface ToolCall {
   error: string | null;
 }
 
+export interface SuggestedStep {
+  code: string;
+  label: string;
+  effect: string;
+}
+
 export interface AgentResponse {
   requestId: string;
   executionId: string;
   status: 'completed' | 'degraded' | 'failed';
   provider: string;
+  quotaResetsAt: string | null;
   classification: {
     intent: string;
-    confidence: number;
+    /** Null if a language model understood the message. */
+    confidence: number | null;
     lowConfidence: boolean;
     modelVersion: string;
   } | null;
@@ -79,6 +87,7 @@ export interface AgentResponse {
     events: string[];
   };
   summary: string;
+  suggestedSteps: SuggestedStep[];
 }
 
 export interface ScenarioSummary {
@@ -98,6 +107,10 @@ export interface Sandbox {
   sandboxId: string;
   expiresAt: string;
   today: string;
+  /** The external language model that reads the messages, if there is one. */
+  languageModel: string | null;
+  /** Set while its limit is used up and our own model answers. */
+  quotaResetsAt: string | null;
   records: Records;
 }
 

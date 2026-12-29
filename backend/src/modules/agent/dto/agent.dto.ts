@@ -13,6 +13,7 @@ import type {
   Intent,
   RiskLevel,
   SafetyEvent,
+  SuggestedStep,
   ToolStatus,
 } from '../types';
 
@@ -56,8 +57,12 @@ export class ClassificationDto {
   @ApiProperty()
   intent!: string;
 
-  @ApiProperty()
-  confidence!: number;
+  @ApiProperty({
+    type: Number,
+    nullable: true,
+    description: 'Null if a language model understood the message: it reports no confidence',
+  })
+  confidence!: number | null;
 
   @ApiProperty()
   lowConfidence!: boolean;
@@ -187,6 +192,17 @@ export class SafetyDto {
   events!: SafetyEvent[];
 }
 
+export class SuggestedStepDto implements SuggestedStep {
+  @ApiProperty({ example: 'UPDATE_PAYMENT_METHOD' })
+  code!: string;
+
+  @ApiProperty()
+  label!: string;
+
+  @ApiProperty({ description: 'What would happen in a real system' })
+  effect!: string;
+}
+
 export class AgentResponseDto {
   @ApiProperty()
   requestId!: string;
@@ -201,8 +217,16 @@ export class AgentResponseDto {
   })
   status!: 'completed' | 'degraded' | 'failed';
 
-  @ApiProperty({ example: 'mock' })
+  @ApiProperty({ example: 'mock', description: 'The language model, or mock for the rules' })
   provider!: string;
+
+  @ApiProperty({
+    type: Date,
+    nullable: true,
+    description:
+      'Set if the quota of the language model was used up, so that the ML model and rules took over',
+  })
+  quotaResetsAt!: Date | null;
 
   @ApiPropertyOptional({ type: ClassificationDto, nullable: true })
   classification!: ClassificationDto | null;
@@ -236,4 +260,7 @@ export class AgentResponseDto {
 
   @ApiProperty({ description: 'The reply to the customer' })
   summary!: string;
+
+  @ApiProperty({ type: [SuggestedStepDto], description: 'Buttons below the reply; simulated' })
+  suggestedSteps!: SuggestedStep[];
 }

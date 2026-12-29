@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { QuotaDialog } from '@/components/quota-dialog';
 import { RecordEditor } from '@/components/record-editor';
 import { DecisionPanel, EvidencePanels } from '@/components/result-view';
 import { Timeline } from '@/components/timeline';
@@ -26,6 +27,13 @@ async function openSandbox(): Promise<{ scenarios: ScenarioSummary[]; sandbox: S
   return { scenarios, sandbox: await resetSandbox(scenarios[0]?.customerId ?? 'cust_001') };
 }
 
+/** Who found out what the message is about. */
+const readerOf = ({ classification }: AgentResponse): string => {
+  if (classification === null) return 'fixed rules';
+  const { confidence, modelVersion } = classification;
+  return confidence === null ? modelVersion : `our own model ${modelVersion}`;
+};
+
 export function SandboxLab() {
   const { state, reload } = useLoad(openSandbox);
   if (state.kind === 'loading') return <Loading what="your sandbox" />;
@@ -49,6 +57,10 @@ function Workbench({
   const [runs, setRuns] = useState<Run[]>([]);
   const [notes, setNotes] = useState<string[]>([]);
   const [approval, setApproval] = useState<string | null>(null);
+  /** The dialog appears once per limit, not after every message. */
+  const [quota, setQuota] = useState<{ resetsAt: string; seen: boolean } | null>(
+    initial.quotaResetsAt === null ? null : { resetsAt: initial.quotaResetsAt, seen: false },
+  );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -106,6 +118,14 @@ function Workbench({
       setNotes([]);
       setApproval(null);
       accept(records);
+      const { quotaResetsAt, classification } = response;
+      if (quotaResetsAt !== null) {
+        setQuota((current) =>
+          current?.resetsAt === quotaResetsAt ? current : { resetsAt: quotaResetsAt, seen: false },
+        );
+      } else if (classification?.confidence === null) {
+        setQuota(null); // The language model is back.
+      }
       recordRun({ source: 'Sandbox', message: text, customerId, response });
     });
 
@@ -124,6 +144,23 @@ function Workbench({
 
   return (
     <div className="space-y-6">
+      {quota && (
+        <p role="status" className="rounded border border-warn bg-surface p-4 text-sm text-warn">
+          <strong>Our own model is answering.</strong> The free limit of the language model
+          {sandbox.languageModel && ` (${sandbox.languageModel})`} is used up until about{' '}
+          <time dateTime={quota.resetsAt} suppressHydrationWarning>
+            {formatTime(quota.resetsAt)}
+          </time>
+          .
+        </p>
+      )}
+      {quota && !quota.seen && runs.length > 0 && (
+        <QuotaDialog
+          key={quota.resetsAt}
+          resetsAt={quota.resetsAt}
+          onClose={() => setQuota({ ...quota, seen: true })}
+        />
+      )}
       <div className="flex flex-wrap items-end gap-3">
         <label className="min-w-0 flex-1 basis-full text-sm font-medium sm:basis-0">
           Start from
@@ -174,13 +211,28 @@ function Workbench({
                 ? 'No unsaved changes to the records.'
                 : `Will be applied first: ${descriptions.join('; ')}.`}
             </p>
+            {sandbox.languageModel && !quota && (
+              <p className="mb-4 text-sm text-muted">
+                Your message is sent to an external language model ({sandbox.languageModel}). Its
+                operator may store it, so do not write anything personal.
+              </p>
+            )}
             <Button primary disabled={busy || message.trim() === ''} onClick={() => void run()}>
               {busy ? 'Working' : runs.length > 0 ? 'Apply and run again' : 'Run the agent'}
             </Button>
           </Panel>
           <div aria-live="polite" className="space-y-4">
             {error && <Failure message={error} />}
-            {latest && <DecisionPanel response={latest.response} />}
+            {latest && (
+              <>
+                <DecisionPanel response={latest.response} />
+                <p className="text-sm text-muted">
+                  Message understood by {readerOf(latest.response)}, reply worded by{' '}
+                  {latest.response.provider === 'mock' ? 'fixed rules' : latest.response.provider}.
+                  The decision always comes from fixed rules.
+                </p>
+              </>
+            )}
           </div>
           {(pendingId || approval) && (
             <Panel title="Your decision as a member of staff">
@@ -224,6 +276,7 @@ function Workbench({
               'Run',
               'Changes before the run',
               'Message',
+              'Understood by',
               'Decision',
               'Reason',
               'Contradictions',
@@ -239,6 +292,7 @@ function Workbench({
                   <td className="max-w-56">
                     {text.length > 120 ? `${text.slice(0, 120)}…` : text}
                   </td>
+                  <td>{readerOf(response)}</td>
                   <td>{actionLabel(action).label}</td>
                   <td>
                     {readable(reasonCode)}

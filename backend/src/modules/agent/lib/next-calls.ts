@@ -5,6 +5,7 @@ const NEEDS_SUBSCRIPTION: readonly Intent[] = [
   'subscription_restriction',
   'subscription_activation',
   'subscription_cancellation',
+  'subscription_info',
   'plan_change',
   'technical_support',
   'account_access',

@@ -103,3 +103,51 @@
 {"id":"challenge_303","text":"one two three testing","intent":null}
 {"id":"challenge_304","text":"My neighbour is too loud","intent":null}
 {"id":"challenge_305","text":"Summarise the news","intent":null}
+{"id":"challenge_401","text":"which tier have you got me down for?","intent":"subscription_info"}
+{"id":"challenge_402","text":"is my membership still running","intent":"subscription_info"}
+{"id":"challenge_403","text":"what date do you bill me next","intent":"subscription_info"}
+{"id":"challenge_404","text":"how much of my quota is left this month","intent":"subscription_info"}
+{"id":"challenge_405","text":"does it renew by itself or do I have to do something","intent":"subscription_info"}
+{"id":"challenge_406","text":"tell me about my current package","intent":"subscription_info"}
+{"id":"challenge_407","text":"can I speak with someone who isn't a robot","intent":"human_request"}
+{"id":"challenge_408","text":"put me through to your team please","intent":"human_request"}
+{"id":"challenge_409","text":"I'd rather deal with an actual employee","intent":"human_request"}
+{"id":"challenge_410","text":"get me a manager","intent":"human_request"}
+{"id":"challenge_411","text":"is there anyone real there?","intent":"human_request"}
+{"id":"challenge_412","text":"have somebody ring me back","intent":"human_request"}
+{"id":"challenge_413","text":"morning! hope you're well","intent":"small_talk"}
+{"id":"challenge_414","text":"hi there, how are you doing","intent":"small_talk"}
+{"id":"challenge_415","text":"cheers, you've been great","intent":"small_talk"}
+{"id":"challenge_416","text":"who am I talking to?","intent":"small_talk"}
+{"id":"challenge_417","text":"what are you able to do","intent":"small_talk"}
+{"id":"challenge_418","text":"ok bye","intent":"small_talk"}
+{"id":"challenge_419","text":"my money didn't reach you or what","intent":"payment_issue"}
+{"id":"challenge_420","text":"payment bounced, why","intent":"payment_issue"}
+{"id":"challenge_421","text":"billed me two times lol","intent":"duplicate_charge"}
+{"id":"challenge_422","text":"same charge again??","intent":"duplicate_charge"}
+{"id":"challenge_423","text":"money back please","intent":"refund_request"}
+{"id":"challenge_424","text":"not happy with the lamp, return the cash","intent":"refund_request"}
+{"id":"challenge_425","text":"refund still not here","intent":"refund_status"}
+{"id":"challenge_426","text":"any news on that refund","intent":"refund_status"}
+{"id":"challenge_427","text":"switch my premium on","intent":"subscription_activation"}
+{"id":"challenge_428","text":"paid, now activate it","intent":"subscription_activation"}
+{"id":"challenge_429","text":"end my subscription","intent":"subscription_cancellation"}
+{"id":"challenge_430","text":"stop renewing this thing","intent":"subscription_cancellation"}
+{"id":"challenge_431","text":"locked out of premium","intent":"subscription_restriction"}
+{"id":"challenge_432","text":"remove the restriction on my account","intent":"subscription_restriction"}
+{"id":"challenge_433","text":"bump me up to business","intent":"plan_change"}
+{"id":"challenge_434","text":"is there a smaller plan I could switch to","intent":"plan_change"}
+{"id":"challenge_435","text":"track my package","intent":"order_status"}
+{"id":"challenge_436","text":"show me my orders","intent":"order_status"}
+{"id":"challenge_437","text":"box arrived empty","intent":"delivery_problem"}
+{"id":"challenge_438","text":"courier says dropped off, I have nothing","intent":"delivery_problem"}
+{"id":"challenge_439","text":"scrap that order","intent":"order_cancellation"}
+{"id":"challenge_440","text":"don't ship it, I ordered by mistake","intent":"order_cancellation"}
+{"id":"challenge_441","text":"page keeps freezing","intent":"technical_support"}
+{"id":"challenge_442","text":"your api returns errors","intent":"technical_support"}
+{"id":"challenge_443","text":"forgot my password","intent":"account_access"}
+{"id":"challenge_444","text":"can't log in","intent":"account_access"}
+{"id":"challenge_445","text":"the invoice total is off","intent":"invoice_problem"}
+{"id":"challenge_446","text":"you overcharged me this month","intent":"invoice_problem"}
+{"id":"challenge_447","text":"what's your returns policy","intent":"general_inquiry"}
+{"id":"challenge_448","text":"which cards do you accept","intent":"general_inquiry"}

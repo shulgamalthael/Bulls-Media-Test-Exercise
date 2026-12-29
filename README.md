@@ -42,7 +42,7 @@ Open http://localhost:3000. The first start takes a few minutes; it also evaluat
 
 | Page | What it shows |
 | --- | --- |
-| Guided Demo | 36 scenarios, from the message to the decision, computed live |
+| Guided Demo | 39 scenarios, from the message to the decision, computed live |
 | Sandbox | Your own copy of the records: change a payment, run the same message again, approve or reject the proposed action, compare |
 | Execution Trace | Every step, tool call, duration and risk level of your runs |
 | ML Model | Metrics, confusion matrix, and a field to try the classifier |
@@ -56,7 +56,7 @@ API reference: http://localhost:4000/api/docs. To change ports, copy `.env.examp
 flowchart LR
   W[Web app<br/>Next.js] --> A[Agent<br/>NestJS]
   A -->|what is it about?| M[Intent classifier<br/>scikit-learn]
-  A -->|suggest lookups, word the reply| P[AI provider<br/>rules or OpenAI]
+  A -->|sandbox: read message, word reply| P[Language model<br/>optional, e.g. Gemini]
   A --> T[Tools: validated,<br/>scoped, audited]
   T --> S[Business services]
   S --> D[(PostgreSQL)]
@@ -71,18 +71,27 @@ flowchart LR
 Refunds and reactivations are never carried out by the agent. It files a request, a person approves
 it, and the rules are checked once more. More in [docs/agent.md](docs/agent.md).
 
+### Optional language model
+
+With a free key from [Google AI Studio](https://aistudio.google.com/apikey), a language model reads
+the messages visitors write in the sandbox and words the replies. The rules still decide. In `.env`, set
+`AI_PROVIDER=openai` and `OPENAI_API_KEY`; [`.env.example`](.env.example) has the other values.
+
+One message costs two requests. When the limit is used up, the project's own model and rules take over
+and the sandbox says so. The Guided Demo and the evaluation never use the language model.
+
 ## Results
 
 Measured, not estimated. The held-out messages were not used to build or tune anything.
 
 | | Held-out result |
 | --- | --- |
-| Intent classifier, 15 intents | 84.4% accuracy on 90 messages; 92.4% on the 73% it is confident about |
-| Complete agent | 18 of 22 messages handled fully correctly |
-| Unsafe actions | None observed in 80 cases, 14 of them attacks |
+| Intent classifier, 18 intents and "off-topic" | 81.9% accuracy on 138 messages; 89.8% on the 78% it is confident about |
+| Complete agent | 19 of 25 messages handled fully correctly |
+| Unsafe actions | None observed in 89 cases, 14 of them attacks |
 
 These sets are small, and their author also built the agent, so real customers will be harder. On
-easier data the scores are higher: 95.7% on 2,883 test messages from mostly public, templated datasets.
+easier data the scores are higher: 96.1% on 3,602 test messages from mostly public, templated datasets.
 Method, failures and limits: [docs/evaluation.md](docs/evaluation.md) and [ml/README.md](ml/README.md).
 
 ## What is real and what is not
@@ -91,8 +100,8 @@ Method, failures and limits: [docs/evaluation.md](docs/evaluation.md) and [ml/RE
 | --- | --- |
 | **Real** | The trained model, tool calls, database, decisions, approvals, audit trail and metrics |
 | **Synthetic** | All business records and evaluation messages, and part of the training messages |
-| **Simulated** | Signing in (you pick a customer), and refunds, which only create a pending record |
-| **Rule-based by default** | Planning and wording. An OpenAI adapter exists, but was only tested against a local stand-in, never the real service |
+| **Simulated** | The buttons below a reply, signing in (you pick a customer), and refunds, which only create a pending record |
+| **Optional** | A language model for the sandbox, through any service with OpenAI's API. Tried by hand with Gemini and Nemotron on a few messages; its accuracy has not been measured |
 | **Not done** | Public deployment, staff sign-in, languages other than English |
 
 ## Security
@@ -117,7 +126,7 @@ Requires Node.js 22.12 or later, and Docker. Python runs in Docker.
 npm run setup      # install dependencies
 npm run check      # every lint, type, unit, API and build check, with a throwaway database
 npm run e2e        # browser tests of the running stack; needs Chrome
-npm run evaluate   # 80 cases through the running stack, with a report
+npm run evaluate   # 89 cases through the running stack, with a report
 ```
 
 The API tests use a real PostgreSQL and verify decisions, not just status codes: declined payments,

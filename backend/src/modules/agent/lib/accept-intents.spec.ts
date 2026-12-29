@@ -30,4 +30,13 @@ describe('acceptIntents', () => {
       ]),
     ).toEqual({ intents: ['order_status'], uncertainSegments: [1] });
   });
+
+  it('does not let a closing thank-you hide a request that was not understood', () => {
+    expect(
+      acceptIntents(predict('order_status', 0.3), [
+        predict('order_status', 0.3),
+        predict('small_talk', 0.99),
+      ]),
+    ).toEqual({ intents: [], uncertainSegments: [0] });
+  });
 });

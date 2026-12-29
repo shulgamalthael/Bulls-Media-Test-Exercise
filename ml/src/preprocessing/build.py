@@ -28,7 +28,9 @@ def clean(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
     counts = {"input": len(frame)}
     frame = frame.dropna(subset=["text", "intent"]).copy()
     frame["normalized"] = frame["text"].astype(str).map(normalize_text)
-    frame = frame[frame["normalized"].str.count(" ") >= 1]
+    # One word says too little in public data, but "Hello" is a deliberate template.
+    long_enough = frame["normalized"].str.count(" ") >= 1
+    frame = frame[long_enough | (frame["source"] == "synthetic")]
     counts["missing_or_too_short"] = counts["input"] - len(frame)
 
     conflicting = frame.groupby("normalized")["intent"].transform("nunique") > 1

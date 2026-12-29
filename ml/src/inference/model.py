@@ -13,7 +13,7 @@ from sklearn.pipeline import Pipeline
 
 from src.paths import MODELS_DIR
 
-MODEL_VERSION = "1.1.0"
+MODEL_VERSION = "1.2.0"
 ALTERNATIVES = 3
 
 

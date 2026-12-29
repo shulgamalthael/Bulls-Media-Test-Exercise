@@ -1,6 +1,7 @@
 import type { Json } from '../audit/lib/sanitize';
 import { sanitize } from '../audit/lib/sanitize';
 import type { ClassificationDto, StepDto } from './dto/agent.dto';
+import type { AiProvider } from './providers/ai-provider';
 import { mergeEvidence } from './lib/evidence';
 import type { SafetyEvent, Situation, ToolResult } from './types';
 
@@ -13,7 +14,14 @@ export class ExecutionState {
   situation: Situation;
   private readonly started = performance.now();
 
-  constructor(message: string) {
+  /** When the language model's quota returns, if it ran out during this execution. */
+  quotaResetsAt: Date | null = null;
+
+  constructor(
+    message: string,
+    /** Changes to the rule-based one when the language model may not or cannot be used. */
+    public provider: AiProvider,
+  ) {
     this.situation = {
       message,
       issues: [],

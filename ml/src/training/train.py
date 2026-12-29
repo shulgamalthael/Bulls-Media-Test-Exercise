@@ -22,12 +22,13 @@ from sklearn.pipeline import FeatureUnion, Pipeline
 from src.inference.model import MODEL_VERSION, apply_temperature, model_dir
 from src.paths import DATASET_PATH, DEVELOPMENT_PATH
 from src.preprocessing.text import normalize_text
+from src.taxonomy import OFF_TOPIC
 
 SEED = 20260101
 ALPHA_GRID = (0.3, 1.0, 3.0, 10.0)  # L2 strength
 SYNTHETIC_WEIGHT_GRID = (1.0, 4.0, 10.0)  # the only naturally worded data for most intents
 # Below the resulting confidence threshold the agent must ask or fall back.
-TARGET_ACCURACY_WHEN_CONFIDENT = 0.9
+TARGET_ACCURACY_WHEN_CONFIDENT = 0.93
 WORD_FEATURES: dict[str, Any] = {"ngram_range": (1, 2), "min_df": 2, "max_features": 30000}
 CHAR_FEATURES: dict[str, Any] = {"ngram_range": (3, 5), "min_df": 3, "max_features": 50000}
 
@@ -87,8 +88,7 @@ def main() -> None:
     data = pd.read_json(DATASET_PATH, lines=True)
     train, validation = data[data["split"] == "train"], data[data["split"] == "validation"]
 
-    development_all = pd.read_json(DEVELOPMENT_PATH, lines=True)
-    development = development_all.dropna(subset=["intent"])
+    development = pd.read_json(DEVELOPMENT_PATH, lines=True).fillna({"intent": OFF_TOPIC})
 
     def macro_f1(pipeline: Pipeline, part: pd.DataFrame) -> float:
         predicted = pipeline.predict(part["text"])
@@ -117,11 +117,10 @@ def main() -> None:
     )
 
     temperature = fit_temperature(pipeline, development)
-    # Includes out-of-scope messages, which count as wrong whenever they are accepted.
     scaled = apply_temperature(
-        np.asarray(pipeline.predict_proba(development_all["text"]), dtype=np.float64), temperature
+        np.asarray(pipeline.predict_proba(development["text"]), dtype=np.float64), temperature
     )
-    correct = pipeline.classes_[scaled.argmax(axis=1)] == development_all["intent"].to_numpy()
+    correct = pipeline.classes_[scaled.argmax(axis=1)] == development["intent"].to_numpy()
     threshold = choose_threshold(scaled.max(axis=1), correct, TARGET_ACCURACY_WHEN_CONFIDENT)
 
     directory = model_dir()

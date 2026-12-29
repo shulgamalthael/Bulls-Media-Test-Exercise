@@ -12,6 +12,14 @@ export class MockAiProvider extends AiProvider {
     return true;
   }
 
+  quotaPausedUntil(): null {
+    return null;
+  }
+
+  understand(): Promise<null> {
+    return Promise.resolve(null);
+  }
+
   plan(situation: Situation): Promise<ToolCall[]> {
     return Promise.resolve(nextCalls(situation));
   }

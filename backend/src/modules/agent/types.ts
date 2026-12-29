@@ -5,7 +5,10 @@ import type { OrderView, RefundEligibility } from '../orders/types';
 import type { DuplicateCharge, InvoiceView, PaymentView } from '../payments/types';
 import type { SubscriptionView } from '../subscriptions/types';
 
-/** Must match the taxonomy of the ML model (ml/src/taxonomy.py). */
+/**
+ * Must match the taxonomy of the ML model (ml/src/taxonomy.py), except for its "off_topic":
+ * that is no request, so the agent ignores it and asks what the customer needs.
+ */
 export const INTENTS = [
   'payment_issue',
   'duplicate_charge',
@@ -14,6 +17,7 @@ export const INTENTS = [
   'subscription_activation',
   'subscription_cancellation',
   'subscription_restriction',
+  'subscription_info',
   'plan_change',
   'order_status',
   'delivery_problem',
@@ -22,6 +26,8 @@ export const INTENTS = [
   'account_access',
   'invoice_problem',
   'general_inquiry',
+  'human_request',
+  'small_talk',
 ] as const;
 export type Intent = (typeof INTENTS)[number];
 
@@ -129,6 +135,14 @@ export interface Finding {
   /** Customer-facing explanation, built only from verified records. */
   statement: string;
   contradictions: Contradiction[];
+}
+
+/** Something the customer could do next. The lab simulates it. */
+export interface SuggestedStep {
+  code: string;
+  label: string;
+  /** What would happen in a real system. */
+  effect: string;
 }
 
 export interface Fact {

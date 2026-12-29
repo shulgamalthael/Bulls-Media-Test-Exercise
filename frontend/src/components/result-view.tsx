@@ -1,3 +1,4 @@
+import { SuggestedSteps } from '@/components/suggested-steps';
 import { Badge, Panel } from '@/components/ui';
 import { actionLabel, claimLabel, readable, safetyEventLabel } from '@/lib/labels';
 import type { AgentResponse } from '@/lib/types';
@@ -18,6 +19,7 @@ export function DecisionPanel({ response }: { response: AgentResponse }) {
   return (
     <Panel title="Decision" aside={<Badge tone={tone}>{label}</Badge>}>
       <p className="border-l-4 border-accent pl-4">{summary}</p>
+      <SuggestedSteps key={response.executionId} steps={response.suggestedSteps} />
       <p className="mt-3 text-sm text-muted">
         Reason: {readable(decision.reasonCode)}. Highest risk: {safety.riskLevel.toLowerCase()}.
         {safety.approvalRequired &&
@@ -25,9 +27,11 @@ export function DecisionPanel({ response }: { response: AgentResponse }) {
       </p>
       {status !== 'completed' && (
         <p className="mt-3 text-sm text-warn">
-          {status === 'degraded'
-            ? 'Part of the system was unavailable, so this answer was made with reduced capability.'
-            : 'The execution was stopped and handed to a person.'}
+          {response.quotaResetsAt !== null
+            ? 'The language model’s limit is used up, so our own model and fixed rules answered.'
+            : status === 'degraded'
+              ? 'Part of the system was unavailable, so this answer was made with reduced capability.'
+              : 'The execution was stopped and handed to a person.'}
         </p>
       )}
       {safety.events.map((event) => (

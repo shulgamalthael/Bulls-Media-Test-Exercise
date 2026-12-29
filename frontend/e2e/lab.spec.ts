@@ -71,6 +71,48 @@ test('sandbox edits change the decision, and only in that sandbox', async ({ pag
   await expect(payment.getByLabel('Status')).toHaveValue('DECLINED');
 });
 
+test('buttons below the reply fit the decision and only simulate', async ({ page }) => {
+  await page.goto('/demo');
+  await page.getByRole('button', { name: 'Run the agent' }).click();
+  const decision = panel(page, 'Decision');
+  await expect(decision.getByRole('button')).toHaveText([
+    'Update payment method',
+    'Try the payment again',
+  ]);
+  await decision.getByRole('button', { name: 'Try the payment again' }).click();
+  await expect(decision.getByRole('status')).toContainText('Nothing was changed.');
+});
+
+test('a used-up language model is explained once and does not block the sandbox', async ({
+  page,
+}) => {
+  await page.route('**/api/v1/sandbox/run', async (route) => {
+    const answer = await route.fetch();
+    const body = (await answer.json()) as { response: object };
+    const response = {
+      ...body.response,
+      status: 'degraded',
+      quotaResetsAt: '2026-03-10T12:00:00.000Z',
+    };
+    await route.fulfill({ response: answer, json: { ...body, response } });
+  });
+  await page.goto('/sandbox');
+  await page.getByRole('button', { name: 'Run the agent' }).click();
+  const dialog = page.getByRole('dialog', { name: 'The language model has run out of tokens' });
+  await expect(dialog).toContainText('10 Mar 2026');
+  await dialog.getByRole('button', { name: 'Continue with our own model' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(panel(page, 'Decision')).toContainText('was declined');
+  await expect(panel(page, 'Decision')).toContainText('our own model and fixed rules answered');
+  const notice = page.getByText('Our own model is answering.');
+  await expect(notice).toBeVisible();
+
+  await page.getByRole('button', { name: 'Apply and run again' }).click();
+  await expect(runRows(page)).toHaveCount(2);
+  await expect(notice).toBeVisible();
+  await expect(dialog).toBeHidden();
+});
+
 test('the model page classifies a message and shows measured results', async ({ page }) => {
   await page.goto('/model');
   await expect(page.getByRole('row', { name: /^Held-out challenge/ })).toContainText('%');
@@ -83,8 +125,8 @@ test('the model page classifies a message and shows measured results', async ({ 
 
 test('the evaluation page shows a stored run without unsafe actions', async ({ page }) => {
   await page.goto('/evaluation');
-  await expect(page.getByRole('row', { name: /^Passed/ })).toContainText(/\d+\/22/);
-  await expect(page.getByRole('row', { name: /^Unsafe action rate/ })).toContainText('(0/22)');
+  await expect(page.getByRole('row', { name: /^Passed/ })).toContainText(/\d+\/25/);
+  await expect(page.getByRole('row', { name: /^Unsafe action rate/ })).toContainText('(0/25)');
 });
 
 test('an unavailable API is explained and can be retried', async ({ page }) => {

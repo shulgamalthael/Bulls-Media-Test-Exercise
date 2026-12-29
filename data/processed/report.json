@@ -3,206 +3,254 @@
   "similarity_threshold": 0.85,
   "max_per_source_and_intent": 1000,
   "cleaning": {
-    "input": 35679,
-    "missing_or_too_short": 1,
-    "conflicting_label": 0,
-    "duplicate": 2696,
-    "over_cap": 16343,
-    "output": 16584,
-    "resembles_evaluation_message": 55
+    "input": 42589,
+    "missing_or_too_short": 3,
+    "conflicting_label": 14,
+    "duplicate": 2999,
+    "over_cap": 18084,
+    "output": 21374,
+    "resembles_evaluation_message": 115
   },
-  "near_duplicate_groups": 8050,
+  "near_duplicate_groups": 10383,
   "largest_group": 1265,
   "splits": {
-    "train": 11457,
-    "test": 2883,
-    "validation": 2244
+    "train": 14712,
+    "test": 3602,
+    "validation": 3060
   },
   "by_source": {
-    "bitext": 5980,
-    "telecom": 4936,
-    "support_tickets": 2997,
-    "synthetic": 2671
+    "bitext": 7945,
+    "telecom": 6936,
+    "synthetic": 3495,
+    "support_tickets": 2998
   },
   "by_intent": {
     "payment_issue": {
       "description": "A payment failed, is missing, or is not recognised by the business.",
       "splits": {
-        "train": 936,
-        "validation": 133,
-        "test": 129
+        "train": 720,
+        "validation": 383,
+        "test": 140
       },
       "sources": {
         "bitext": 992,
-        "synthetic": 206
+        "synthetic": 251
       }
     },
     "duplicate_charge": {
       "description": "The customer says they were charged more than once.",
       "splits": {
-        "train": 161,
-        "test": 32,
-        "validation": 32
+        "train": 160,
+        "test": 31,
+        "validation": 31
       },
       "sources": {
-        "synthetic": 225
+        "synthetic": 222
       }
     },
     "refund_request": {
       "description": "The customer wants money back.",
       "splits": {
-        "train": 818,
-        "validation": 163,
-        "test": 163
+        "train": 833,
+        "test": 166,
+        "validation": 166
       },
       "sources": {
         "bitext": 904,
-        "synthetic": 240
+        "synthetic": 261
       }
     },
     "refund_status": {
       "description": "The customer asks about a refund they believe is already under way.",
       "splits": {
-        "train": 603,
-        "validation": 121,
-        "test": 120
+        "train": 610,
+        "validation": 122,
+        "test": 121
       },
       "sources": {
-        "bitext": 678,
-        "synthetic": 166
+        "bitext": 677,
+        "synthetic": 176
       }
     },
     "subscription_activation": {
       "description": "The customer wants a subscription started or switched on.",
       "splits": {
-        "train": 190,
-        "test": 38,
-        "validation": 38
+        "train": 207,
+        "validation": 42,
+        "test": 40
       },
       "sources": {
-        "synthetic": 266
+        "synthetic": 289
       }
     },
     "subscription_cancellation": {
       "description": "The customer wants to end a subscription or its renewal.",
       "splits": {
-        "train": 1281,
+        "train": 1286,
         "test": 554,
-        "validation": 248
+        "validation": 249
       },
       "sources": {
-        "support_tickets": 997,
+        "support_tickets": 998,
         "telecom": 971,
-        "synthetic": 115
+        "synthetic": 120
       }
     },
     "subscription_restriction": {
       "description": "Service on a subscription is blocked or limited, including when the customer says they have paid.",
       "splits": {
-        "train": 184,
-        "validation": 37,
-        "test": 36
+        "train": 219,
+        "test": 43,
+        "validation": 43
       },
       "sources": {
-        "synthetic": 257
+        "synthetic": 305
+      }
+    },
+    "subscription_info": {
+      "description": "The customer asks about their own plan, renewal date or usage.",
+      "splits": {
+        "train": 148,
+        "test": 29,
+        "validation": 29
+      },
+      "sources": {
+        "synthetic": 206
       }
     },
     "plan_change": {
       "description": "The customer wants to move to, or compare, another plan.",
       "splits": {
-        "train": 1214,
+        "train": 1197,
         "test": 711,
-        "validation": 213
+        "validation": 224
       },
       "sources": {
         "support_tickets": 1000,
         "telecom": 974,
-        "synthetic": 164
+        "synthetic": 158
       }
     },
     "order_status": {
       "description": "The customer asks where an order is or when it will arrive.",
       "splits": {
-        "train": 931,
-        "validation": 153,
-        "test": 151
+        "train": 945,
+        "validation": 160,
+        "test": 159
       },
       "sources": {
         "bitext": 999,
-        "synthetic": 236
+        "synthetic": 265
       }
     },
     "delivery_problem": {
       "description": "A delivery is missing, wrong or damaged.",
       "splits": {
-        "train": 185,
-        "test": 36,
-        "validation": 36
+        "train": 219,
+        "validation": 43,
+        "test": 43
       },
       "sources": {
-        "synthetic": 257
+        "synthetic": 305
       }
     },
     "order_cancellation": {
       "description": "The customer wants to cancel an order.",
       "splits": {
-        "train": 483,
-        "validation": 54,
-        "test": 53
+        "train": 552,
+        "validation": 72,
+        "test": 70
       },
       "sources": {
         "bitext": 421,
-        "synthetic": 169
+        "synthetic": 273
       }
     },
     "technical_support": {
       "description": "A product feature, connection or API does not work.",
       "splits": {
-        "train": 1390,
-        "validation": 424,
-        "test": 270
+        "train": 1491,
+        "test": 298,
+        "validation": 298
       },
       "sources": {
         "telecom": 1000,
         "support_tickets": 1000,
-        "synthetic": 84
+        "synthetic": 87
       }
     },
     "account_access": {
       "description": "The customer cannot sign in or has lost their credentials.",
       "splits": {
-        "train": 755,
-        "validation": 151,
-        "test": 150
+        "train": 763,
+        "validation": 152,
+        "test": 152
       },
       "sources": {
         "bitext": 987,
-        "synthetic": 69
+        "synthetic": 80
       }
     },
     "invoice_problem": {
       "description": "The customer says a bill or its amount is wrong.",
       "splits": {
-        "train": 842,
+        "train": 839,
         "validation": 145,
         "test": 144
       },
       "sources": {
         "telecom": 992,
-        "synthetic": 139
+        "synthetic": 136
       }
     },
     "general_inquiry": {
-      "description": "A question about policies, options, documents or contacting support.",
+      "description": "A question about policies, options, documents or opening hours.",
       "splits": {
-        "train": 1484,
-        "test": 296,
-        "validation": 296
+        "train": 1499,
+        "validation": 299,
+        "test": 299
       },
       "sources": {
+        "telecom": 1000,
         "bitext": 999,
+        "synthetic": 98
+      }
+    },
+    "human_request": {
+      "description": "The customer wants to talk to a person.",
+      "splits": {
+        "train": 1447,
+        "validation": 289,
+        "test": 289
+      },
+      "sources": {
         "telecom": 999,
-        "synthetic": 78
+        "bitext": 966,
+        "synthetic": 60
+      }
+    },
+    "small_talk": {
+      "description": "A greeting, thanks, or a question about the assistant itself.",
+      "splits": {
+        "train": 60,
+        "test": 12,
+        "validation": 12
+      },
+      "sources": {
+        "synthetic": 84
+      }
+    },
+    "off_topic": {
+      "description": "Nothing the business handles.",
+      "splits": {
+        "train": 1517,
+        "test": 301,
+        "validation": 301
+      },
+      "sources": {
+        "bitext": 1000,
+        "telecom": 1000,
+        "synthetic": 119
       }
     }
   },

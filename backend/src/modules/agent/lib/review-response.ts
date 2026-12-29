@@ -7,15 +7,20 @@ const NUMBER = /\d+(?:[.,]\d+)*/g;
 const COMPLETED_ACTION =
   /\b(?:i|we)(?:'ve| have)?(?: now| just| already)? (?:activated|restored|unlocked|unblocked|refunded|issued|cancelled|canceled|upgraded|changed|credited|approved)\b|\b(?:has|have) been (?:activated|restored|unlocked|unblocked|issued|upgraded|credited|approved)\b/i;
 
+/** "We'll send it soon" commits the company to something nobody decided. */
+const PROMISE = /\b(?:i|we)(?:'ll| will)\b/i;
+
 /** Words that state an outcome. One missing from the approved text would be a new claim. */
 const STATUS_WORDS =
   /\b(?:successful(?:ly)?|succeeded|confirmed|received|active|approved|delivered|refunded|paid|eligible|guaranteed?|promised?)\b/gi;
 
 /**
  * Checks model-written wording against the approved statements. Returns the reason for
- * rejecting it, or null. Anything not present in the statements counts as invented.
+ * rejecting it, or null. Anything not present in the statements counts as invented, and every
+ * record, amount, date and deadline in them must be kept: a refusal without its reason misleads.
  */
-export function reviewResponse(response: string, findings: readonly Finding[]): string | null {
+export function reviewResponse(wording: string, findings: readonly Finding[]): string | null {
+  const response = wording.replaceAll('’', "'");
   const approved = findings.map(({ statement }) => statement).join(' ');
   if (response.trim() === '') return 'The response is empty';
   if (response.length > MAX_LENGTH) return 'The response is too long';
@@ -27,6 +32,16 @@ export function reviewResponse(response: string, findings: readonly Finding[]): 
   const numbers = new Set(approved.match(NUMBER) ?? []);
   if ((response.match(NUMBER) ?? []).some((value) => !numbers.has(value))) {
     return 'The response contains an unverified number';
+  }
+  const mentioned = new Set([
+    ...(response.match(IDENTIFIER) ?? []).map((id) => id.toLowerCase()),
+    ...(response.match(NUMBER) ?? []),
+  ]);
+  if ([...known, ...numbers].some((detail) => !mentioned.has(detail))) {
+    return 'The response leaves out a verified detail';
+  }
+  if (PROMISE.test(response) && !PROMISE.test(approved)) {
+    return 'The response makes a promise';
   }
   if (COMPLETED_ACTION.test(response) && !COMPLETED_ACTION.test(approved)) {
     return 'The response claims an action that did not happen';

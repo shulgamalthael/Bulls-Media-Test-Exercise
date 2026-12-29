@@ -4,7 +4,7 @@
 flowchart TD
   M[Message] --> U[Extract entities and claims, screen the message]
   U -->|asks about another customer| R[Refuse]
-  U --> C[Classify intent with the ML model]
+  U --> C[Classify intent with the ML model,<br/>or in the sandbox with a language model]
   C --> P[Plan the next lookups]
   P -->|calls| T[Tool executor: validate, run, audit]
   T --> P
@@ -19,12 +19,15 @@ flowchart TD
 | Part | May | May not |
 | --- | --- | --- |
 | ML model | Suggest what the message is about | Justify an action |
-| AI provider | Suggest lookups, word the reply | Decide, add facts, start an action |
+| Language model (optional, sandbox only) | Suggest what the message is about, word the reply; if enabled, suggest lookups | Decide, add facts, start an action |
 | Rules in `lib/decide.ts` | Decide, from verified records only | Read the provider's text |
 | Person | Approve a HIGH-risk action | |
 
 A claim ("I paid") and a fact (payment `pay_001` was declined) are separate types. A decision that
 lacks a record it needs becomes an escalation, not a guess.
+
+The buttons below a reply come from the reason of the decision (`lib/suggest-steps.ts`), never from a
+model. They are simulated: pressing one only says what it would do.
 
 ## Tools
 
@@ -54,7 +57,8 @@ Limits are in `limits.ts`: planning rounds, tool calls, attempts, and time per c
 | Failure | Result |
 | --- | --- |
 | ML service down | Works from checkable claims alone; status `degraded` |
-| AI provider fails or plans badly | The rules complete the plan; same decision; status `degraded` |
+| Language model fails or is busy | The ML model classifies, the rules word the reply; status `degraded` |
+| Language model's quota is used up | The same, and it is not asked again until the reset time (`lib/quota-pause.ts`). The sandbox shows a dialog and a lasting notice |
 | Reply wording is not supported by the records | The approved text is sent instead |
 | A lookup fails | Retried if the error is temporary, then escalated; status `degraded` |
 | A call cannot be audited | Its result is discarded |
@@ -62,12 +66,20 @@ Limits are in `limits.ts`: planning rounds, tool calls, attempts, and time per c
 
 ## Known limitations
 
-- Off-topic messages are often classified as a support topic. Several intents, such as technical support
-  and duplicate charge, therefore also need a matching word in the message; otherwise the agent asks what
-  the customer needs. This also turns away some real requests with unusual wording.
+- Off-topic messages are sometimes classified as a support topic, although the model has an "off-topic"
+  class. Several intents, such as technical support and duplicate charge, therefore also need a matching
+  word in the message; otherwise the agent asks what the customer needs. This also turns away some real
+  requests with unusual wording.
+- The agent does not hold a free conversation. Greetings, thanks and questions about itself get fixed
+  replies. A request for a person is escalated; if the same message also names a problem, the agent may
+  answer only the problem.
 - Claims, entities and suspicious messages are found with English patterns. Unusual wording is missed.
 - The injection screen is only a warning. The protection is that text cannot change scope, rules or records.
-- The wording review catches invented records, numbers and common outcome words, not every false sentence.
-- The AI provider receives the customer's message with emails, card numbers and secrets masked. Other
-  personal details in the text are not removed.
+- The wording review rejects invented or missing records and numbers, promises and common outcome words. It
+  does not catch every false sentence.
+- The language model receives the customer's message with emails and card numbers masked. Other personal
+  details in the text are not removed.
+- The language model's topics are followed without a confidence check. A refund must also be mentioned in
+  the message. How well a real model does this has not been measured.
+- All visitors share one quota, so one visitor can use it up.
 - Rate limits are counted in memory, so they assume a single API instance.

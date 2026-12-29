@@ -13,6 +13,7 @@ INTENTS: Final[dict[str, str]] = {
         "Service on a subscription is blocked or limited, including when the customer "
         "says they have paid."
     ),
+    "subscription_info": "The customer asks about their own plan, renewal date or usage.",
     "plan_change": "The customer wants to move to, or compare, another plan.",
     "order_status": "The customer asks where an order is or when it will arrive.",
     "delivery_problem": "A delivery is missing, wrong or damaged.",
@@ -20,8 +21,14 @@ INTENTS: Final[dict[str, str]] = {
     "technical_support": "A product feature, connection or API does not work.",
     "account_access": "The customer cannot sign in or has lost their credentials.",
     "invoice_problem": "The customer says a bill or its amount is wrong.",
-    "general_inquiry": "A question about policies, options, documents or contacting support.",
+    "general_inquiry": "A question about policies, options, documents or opening hours.",
+    "human_request": "The customer wants to talk to a person.",
+    "small_talk": "A greeting, thanks, or a question about the assistant itself.",
+    # Never acted on. The other out-of-scope labels stay excluded to measure unseen topics.
+    "off_topic": "Nothing the business handles.",
 }
+
+OFF_TOPIC: Final = "off_topic"
 
 MAPPED: Final[dict[str, dict[str, str]]] = {
     "bitext": {
@@ -36,10 +43,14 @@ MAPPED: Final[dict[str, dict[str, str]]] = {
         "check_refund_policy": "general_inquiry",
         "check_cancellation_fee": "general_inquiry",
         "contact_customer_service": "general_inquiry",
-        "contact_human_agent": "general_inquiry",
+        "contact_human_agent": "human_request",
         "delivery_options": "general_inquiry",
         "check_invoice": "general_inquiry",
         "get_invoice": "general_inquiry",
+        "create_account": "off_topic",
+        "newsletter_subscription": "off_topic",
+        "set_up_shipping_address": "off_topic",
+        "review": "off_topic",
     },
     "telecom": {
         "dispute_invoice": "invoice_problem",
@@ -49,9 +60,11 @@ MAPPED: Final[dict[str, dict[str, str]]] = {
         "report_poor_signal_coverage": "technical_support",
         "payment_methods": "general_inquiry",
         "check_cancellation_fee": "general_inquiry",
-        "customer_service": "general_inquiry",
-        "human_agent": "general_inquiry",
+        "customer_service": "human_request",
+        "human_agent": "human_request",
         "invoices": "general_inquiry",
+        "install_internet": "off_topic",
+        "activate_roaming": "off_topic",
     },
     "support_tickets": {
         "technical": "technical_support",
@@ -68,30 +81,24 @@ EXCLUDED: Final[dict[str, dict[str, str]]] = {
     "bitext": {
         "change_order": _OUT_OF_SCOPE,
         "change_shipping_address": _OUT_OF_SCOPE,
-        "set_up_shipping_address": _OUT_OF_SCOPE,
         "complaint": _TOO_BROAD,
-        "create_account": _OUT_OF_SCOPE,
         "delete_account": _OUT_OF_SCOPE,
         "edit_account": _OUT_OF_SCOPE,
         "switch_account": _OUT_OF_SCOPE,
-        "newsletter_subscription": _OUT_OF_SCOPE,
         "place_order": _OUT_OF_SCOPE,
         "registration_problems": "Sign-up problems, not loss of access to an existing account",
-        "review": _OUT_OF_SCOPE,
     },
     "telecom": {
         "activate_call_management_services": _OUT_OF_SCOPE,
         "deactivate_call_management_services": _OUT_OF_SCOPE,
         "activate_phone": _OUT_OF_SCOPE,
         "deactivate_phone": _OUT_OF_SCOPE,
-        "activate_roaming": _OUT_OF_SCOPE,
         "change_provider": "Leaving for a competitor, not a plan change",
         "check_excess_data_charges": "Ambiguous between an inquiry and an invoice problem",
         "check_mobile_payments": _OUT_OF_SCOPE,
         "check_signal_coverage": _OUT_OF_SCOPE,
         "check_usage": _OUT_OF_SCOPE,
         "get_compensation": "Compensation is not a refund of a payment",
-        "install_internet": _OUT_OF_SCOPE,
         "pay": _OUT_OF_SCOPE,
         "schedule_payments": _OUT_OF_SCOPE,
         "set_usage_limits": _OUT_OF_SCOPE,

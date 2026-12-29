@@ -17,8 +17,10 @@ export function acceptIntents(
   const isAccepted = ({ intent, confidence, lowConfidence }: IntentPrediction): boolean =>
     !lowConfidence &&
     (whole.lowConfidence || intent === whole.intent || confidence >= FRAGMENT_CONFIDENCE);
+  // "Thanks!" at the end of a message must not stand in for a request that was not understood.
+  const requests = segments.filter(({ intent }) => intent !== 'small_talk');
   return {
-    intents: [whole, ...segments].filter(isAccepted).map(({ intent }) => intent),
+    intents: [whole, ...requests].filter(isAccepted).map(({ intent }) => intent),
     uncertainSegments: segments.flatMap((segment, index) => (isAccepted(segment) ? [] : [index])),
   };
 }
