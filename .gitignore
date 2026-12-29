@@ -31,3 +31,4 @@ data/processed/*.jsonl
 .idea/
 .vscode/
 .DS_Store
+.neon

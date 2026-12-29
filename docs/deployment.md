@@ -18,12 +18,13 @@ flowchart LR
   A --> M[Render: ML service]
   A --> N[(Neon)]
   G[GitHub Actions: Deploy] -->|migrate, seed| N
-  G -->|deploy hooks| A
-  G -->|deploy hooks| M
+  G -->|settings, deploy| A
+  G -->|deploy| M
 ```
 
 Render's free plan has no pre-deploy command, shell or one-off jobs. The **Deploy** workflow in GitHub
-therefore migrates and seeds the database first, and then starts both Render deployments.
+therefore migrates and seeds the database first, copies the settings to Render, and then deploys both
+services. All secrets are entered once, in GitHub.
 
 ## 1. Database (Neon)
 
@@ -32,16 +33,17 @@ therefore migrates and seeds the database first, and then starts both Render dep
    its own small pool, and migrations need a direct connection.
 3. Set its parameters to `?sslmode=require&connect_timeout=15`, so that waking up is not an error.
 
+The local stack uses PostgreSQL 16. The migrations and API tests also pass on PostgreSQL 18, which Neon
+may choose for a new project.
+
 ## 2. API and ML service (Render)
 
 1. Choose **New > Blueprint** and select the repository. Render reads [`render.yaml`](../render.yaml),
    which sets the Dockerfiles, health checks and variables.
-2. Enter `DATABASE_URL` from step 1. For `ML_SERVICE_URL`, enter the public `https://` address of
-   `abol-ml`. If it is not known yet, enter `https://abol-ml.onrender.com` and correct it afterwards.
-   Free services cannot receive private traffic, so the public address is needed.
-3. For `OPENAI_API_KEY`, enter a key from [OpenRouter](https://openrouter.ai/settings/keys), or nothing
-   to run without a language model. Enter it only in Render, never in the repository or in Vercel.
-4. Copy the deploy hook of each service from its settings page.
+   It asks for no values. If Render starts a first deployment of `abol-api` by itself, that one fails,
+   because the database address is still missing.
+2. In the [account settings](https://dashboard.render.com/u/settings?add-api-key), create an API key for
+   the workspace of these services.
 
 | Service | Build | Start | Health check |
 | --- | --- | --- | --- |
@@ -57,8 +59,13 @@ Create an environment named `production` with these secrets, then run **Actions 
 | Secret | Value |
 | --- | --- |
 | `DATABASE_URL` | The connection string from step 1 |
-| `RENDER_ML_DEPLOY_HOOK` | Deploy hook of `abol-ml` |
-| `RENDER_API_DEPLOY_HOOK` | Deploy hook of `abol-api` |
+| `RENDER_API_KEY` | The API key from step 2 |
+| `OPENAI_API_KEY` | Optional: a key from [OpenRouter](https://openrouter.ai/settings/keys) for the sandbox's language model |
+
+[`scripts/deploy-render.mjs`](../scripts/deploy-render.mjs) sends `DATABASE_URL`, `OPENAI_API_KEY` and the
+address of the ML service to `abol-api`, deploys both services and waits until they run. The summary of
+the run shows both addresses. To change a secret, update it in GitHub and run **Deploy** again. The script
+was tested against a stand-in for Render's API only.
 
 The seed step restores the demo records and evaluates each new model version once, so the Evaluation
 page has measured results. If only the agent changed, run the evaluation again by hand; see below.
@@ -171,7 +178,7 @@ change must stay compatible with the previous version.
 ## Sources
 
 Render: [free plan](https://render.com/docs/free), [Blueprint reference](https://render.com/docs/blueprint-spec),
-[deploy hooks](https://render.com/docs/deploy-hooks). Neon: [plans](https://neon.com/docs/introduction/plans),
+[API](https://render.com/docs/api). Neon: [plans](https://neon.com/docs/introduction/plans),
 [Prisma](https://neon.com/docs/guides/prisma). Vercel: [rewrites](https://vercel.com/docs/routing/rewrites),
 [request headers](https://vercel.com/docs/headers/request-headers), [limits](https://vercel.com/docs/limits),
 [monorepos](https://vercel.com/docs/monorepos).

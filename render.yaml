@@ -19,11 +19,8 @@ services:
     healthCheckPath: /api/v1/health/live
     autoDeployTrigger: "off"
     envVars:
-      # Render asks for these two, and for OPENAI_API_KEY, when the Blueprint is created.
-      - key: DATABASE_URL
-        sync: false
-      - key: ML_SERVICE_URL
-        sync: false
+      # DATABASE_URL, ML_SERVICE_URL and OPENAI_API_KEY are set by the Deploy workflow from GitHub's
+      # secrets. Render keeps variables that this file does not mention.
       # The free plan has a tenth of a CPU, so predictions are slower than on a laptop.
       - key: ML_TIMEOUT_MS
         value: 5000
@@ -40,5 +37,3 @@ services:
         value: nvidia/nemotron-3.5-super-vl:free
       - key: OPENAI_REASONING_EFFORT
         value: none
-      - key: OPENAI_API_KEY
-        sync: false
